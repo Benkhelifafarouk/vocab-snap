@@ -3,6 +3,7 @@ package com.benkhelifafarouk.vocabsnap.ui.screens
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -80,6 +81,7 @@ import com.benkhelifafarouk.vocabsnap.domain.DiffType
 import com.benkhelifafarouk.vocabsnap.domain.Languages
 import com.benkhelifafarouk.vocabsnap.domain.QuizQueueItem
 import com.benkhelifafarouk.vocabsnap.ui.QuizError
+import com.benkhelifafarouk.vocabsnap.ui.components.languageNameRes
 import com.benkhelifafarouk.vocabsnap.ui.QuizStatus
 import com.benkhelifafarouk.vocabsnap.ui.QuizStep
 import com.benkhelifafarouk.vocabsnap.ui.QuizUiState
@@ -821,9 +823,7 @@ private fun SpellingStep(
     val word = item.word
     val result = state.spellingResult
     val locked = result != null || state.isSubmitting
-    val languageName = stringResource(
-        if (word.sourceLanguage == Languages.GERMAN) R.string.source_german else R.string.source_english,
-    )
+    val languageName = stringResource(languageNameRes(word.sourceLanguage))
 
     Column(modifier = Modifier.fillMaxWidth()) {
         StepPill(
@@ -939,16 +939,28 @@ private fun SpellingStep(
             )
         }
 
-        if (word.sourceLanguage == Languages.GERMAN && !locked) {
+        val specialChars = Languages.specialCharacters(word.sourceLanguage)
+        if (specialChars.isNotEmpty() && !locked) {
             Spacer(Modifier.height(10.dp))
             Text(
-                text = stringResource(R.string.quiz_german_keys),
+                text = stringResource(
+                    if (word.sourceLanguage == Languages.GERMAN) {
+                        R.string.quiz_german_keys
+                    } else {
+                        R.string.quiz_special_keys
+                    },
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextSecondary,
             )
             Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf('ä', 'ö', 'ü', 'ß').forEach { char ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                specialChars.forEach { char ->
                     Surface(
                         onClick = { onInsertSpecialChar(char) },
                         shape = RoundedCornerShape(12.dp),

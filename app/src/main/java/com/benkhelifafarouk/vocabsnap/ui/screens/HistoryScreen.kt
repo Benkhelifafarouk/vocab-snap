@@ -426,7 +426,7 @@ private fun HistoryWordCard(
     onToggleStar: () -> Unit,
     onDeleteRequest: () -> Unit,
 ) {
-    val languageTag = if (word.sourceLanguage == Languages.GERMAN) "DE" else "EN"
+    val languageTag = Languages.shortCode(word.sourceLanguage)
     val meta = buildString {
         append(stringResource(R.string.searched_count, word.searchCount))
         if (word.errorCount > 0) {

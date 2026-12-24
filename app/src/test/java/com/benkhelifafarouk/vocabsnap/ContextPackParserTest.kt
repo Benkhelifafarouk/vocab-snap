@@ -102,8 +102,11 @@ class ContextPackParserTest {
     @Test
     fun packWithoutSupportedLanguage_isRejected() {
         assertNull(ContextPackParser.parse("pack: x\nentry: Hund\ntranslation: كلب"))
-        assertNull(ContextPackParser.parse("pack: x\nlanguage: fr\nentry: chien\ntranslation: كلب"))
+        assertNull(ContextPackParser.parse("pack: x\nlanguage: ja\nentry: chien\ntranslation: كلب"))
+        assertNull(ContextPackParser.parse("pack: x\nlanguage: xx\nentry: chien\ntranslation: كلب"))
         assertNull(ContextPackParser.parse(""))
+        // Every supported source language is accepted, including the new v0.3.0 ones.
+        assertNotNull(ContextPackParser.parse("pack: fr-test\nlanguage: fr\nentry: chien\ntranslation: كلب"))
     }
 
     @Test
@@ -136,6 +139,39 @@ class ContextPackParserTest {
         assertNull(provider.lookup("Weltraum", "de", "ar"))
         assertEquals(3, provider.size("de"))
         assertEquals(0, provider.size("en"))
+    }
+
+    @Test
+    fun provider_reverseLookupSwapsArabicSourceAndForeignMeaning() = runTest {
+        val provider = TextContextPackProvider.fromRawPacks(listOf("de-test.txt" to samplePack))
+
+        val hit = provider.lookup("  مصعد ", "ar", "de")
+        assertNotNull(hit)
+        assertEquals("Aufzug", hit!!.translatedText)
+        assertEquals(PartOfSpeech.NOUN, hit.partOfSpeech)
+        assertEquals("der", hit.noun?.article)
+        assertEquals("die Aufzüge", hit.noun?.plural)
+        assertEquals(
+            listOf(com.benkhelifafarouk.vocabsnap.data.translation.ExampleSentence("المصعد معطل.", "Der Aufzug ist kaputt.")),
+            hit.examples,
+        )
+        assertTrue(hit.alternatives.isEmpty())
+        assertEquals("Common in northern Germany.", hit.nuance)
+
+        // Verb entry keeps its part of speech in reverse.
+        val fehler = provider.lookup("خطأ", "ar", "de")
+        assertNotNull(fehler)
+        assertEquals("Fehler", fehler!!.translatedText)
+        assertEquals(PartOfSpeech.VERB, fehler.partOfSpeech)
+
+        // Reverse lookups only exist for the pack's source language (de), not en/fr.
+        assertNull(provider.lookup("مصعد", "ar", "en"))
+        assertNull(provider.lookup("مصعد", "ar", "fr"))
+        assertNull(provider.lookup("مصعد", "ar", "tr"))
+        // Unknown Arabic words and non-Arabic sources do not match.
+        assertNull(provider.lookup("كلمة غير موجودة", "ar", "de"))
+        assertNull(provider.lookup("مصعد", "fr", "ar"))
+        assertNull(provider.lookup("   ", "ar", "de"))
     }
 
     @Test

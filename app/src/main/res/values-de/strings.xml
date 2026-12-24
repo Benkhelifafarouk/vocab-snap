@@ -120,12 +120,12 @@
     <string name="settings_quiz_current">Aktueller Auslöser: alle %1$d neuen Wörter</string>
     <string name="settings_quiz_note">Eine Änderung setzt die Quiz-Einladung für den aktuellen Stapel zurück.</string>
     <string name="settings_audio_title">Aussprache</string>
-    <string name="settings_audio_desc">Jede Übersetzung wird automatisch in normalem Tempo abgespielt. „Nochmal“ ist 1,0×, „Langsam“ ist 0,7× – mit der Text-to-Speech-Stimme deines Geräts für Deutsch oder Englisch.</string>
-    <string name="settings_about_body">LexiPulse ist ein Offline-first-Übersetzer und Vokabeltrainer. Jedes Ergebnis zeigt seine Quelle: das mitgelieferte Offline-Wörterbuch, ein Kontextpaket mit Beispielen oder die ML-Kit-Übersetzung auf dem Gerät, sobald das Sprachpaket verfügbar ist.</string>
+    <string name="settings_audio_desc">Jede Übersetzung wird automatisch in normalem Tempo abgespielt. „Nochmal“ ist 1,0×, „Langsam“ ist 0,7× – mit der Text-to-Speech-Stimme deines Geräts für die gewählte Sprache.</string>
+    <string name="settings_about_body">LexiPulse ist ein Offline-first-Übersetzer und Vokabeltrainer für Deutsch, Englisch, Französisch, Spanisch, Italienisch, Türkisch und Arabisch. Jedes Ergebnis zeigt seine Quelle: das mitgelieferte Offline-Wörterbuch, ein Kontextpaket mit Beispielen oder die ML-Kit-Übersetzung auf dem Gerät, sobald das Sprachpaket verfügbar ist.</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_license">Open Source unter der MIT-Lizenz</string>
     <string name="settings_offline_title">Funktioniert offline</string>
-    <string name="settings_offline_desc">Verlauf, Wörterbuch und Quizze bleiben auf deinem Gerät. Nur das optionale ML-Kit-Sprachpaket braucht beim ersten Mal eine Verbindung.</string>
+    <string name="settings_offline_desc">Verlauf, Wörterbuch und Quizze bleiben auf deinem Gerät. Deutsch und Englisch funktionieren vollständig offline; Französisch, Spanisch, Italienisch und Türkisch nutzen das ML-Kit-Paket auf dem Gerät, das beim ersten Mal eine Verbindung braucht.</string>
 
     <!-- Quiz -->
     <string name="quiz_title">Quiz</string>
@@ -207,13 +207,29 @@
     <string name="practice_from_history">Aus dem Verlauf üben</string>
     <string name="practice_from_history_hint">Springe direkt in eine 3-Schritt-Wiederholung dieses Wortes.</string>
     <string name="provider_context_pack">Kontextpaket</string>
-    <string name="provider_offline_desc">Mitgeliefertes Offline-Wörterbuch · funktioniert ohne Internet</string>
+    <string name="provider_offline_desc">Mitgeliefertes Offline-Wörterbuch (Deutsch &amp; Englisch) · funktioniert ohne Internet</string>
     <string name="provider_context_pack_desc">Mitgeliefertes Kontextpaket · mit Beispielen und Feinheiten</string>
     <string name="provider_mlkit_desc">ML Kit auf dem Gerät · nur Übersetzung, kein Kontext</string>
-    <string name="swap_languages_cd">Deutsch und Englisch tauschen</string>
+    <string name="swap_languages_cd">Quell- und Zielsprache tauschen</string>
     <string name="settings_sources_title">Übersetzungsquellen</string>
-    <string name="settings_sources_offline_desc">Häufige Wörter und Wendungen mit Grammatikhinweisen und Beispielen.</string>
-    <string name="settings_sources_context_desc">Zusätzliche Themenwörter mit Beispielsätzen und Feinheiten.</string>
-    <string name="settings_sources_mlkit_desc">Jedes andere Wort, auf dem Gerät übersetzt (Sprachpaket wird einmal geladen).</string>
+    <string name="settings_sources_offline_desc">Deutsche und englische Wörter und Wendungen mit Grammatikhinweisen und Beispielen.</string>
+    <string name="settings_sources_context_desc">Zusätzliche deutsche und englische Themenwörter mit Beispielsätzen und Feinheiten.</string>
+    <string name="settings_sources_mlkit_desc">Französisch, Spanisch, Italienisch, Türkisch und jedes andere Wort, auf dem Gerät übersetzt (Sprachpaket wird einmal geladen).</string>
     <string name="settings_sources_remote_off">Remote-Kontextanbieter: nicht konfiguriert. LexiPulse nutzt Gerätequellen als Fallback und sendet deine Wörter nirgendwohin.</string>
+
+    <!-- LexiPulse v0.3.0: mehr Quellsprachen, Arabisch-Tausch und Schutzregeln -->
+    <string name="language_french">Français</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="source_french">Französisch</string>
+    <string name="source_spanish">Spanisch</string>
+    <string name="source_italian">Italienisch</string>
+    <string name="source_turkish">Türkisch</string>
+    <string name="source_arabic">Arabisch</string>
+    <string name="source_select_cd">Quellsprache wählen</string>
+    <string name="error_no_offline_dictionary">Für %1$s gibt es noch kein Offline-Wörterbuch. Verbinde dich einmal, damit das Sprachpaket %1$s → %2$s auf dem Gerät geladen werden kann, und versuche es erneut.</string>
+    <string name="tts_language_unavailable">Für diese Sprache ist keine Stimme installiert. Du kannst die Übersetzung trotzdem lesen.</string>
+    <string name="quiz_special_keys">Sonderzeichen</string>
+    <string name="result_reverse_not_saved">Arabisch → Fremdsprache dient nur als Schnellnachschlagewerk und wird nicht im Vokabelverlauf gespeichert.</string>
 </resources>

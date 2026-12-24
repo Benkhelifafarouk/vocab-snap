@@ -120,12 +120,12 @@
     <string name="settings_quiz_current">Current trigger: every %1$d new words</string>
     <string name="settings_quiz_note">Changing this resets the quiz prompt for the current batch.</string>
     <string name="settings_audio_title">Pronunciation</string>
-    <string name="settings_audio_desc">Every translation plays automatically at normal speed. Replay is 1.0×; Slow is 0.7× using your device’s Text-to-Speech voice for German or English.</string>
-    <string name="settings_about_body">LexiPulse is an offline-first translator and vocabulary trainer. Every result shows where it came from: the bundled offline dictionary, a bundled context pack with examples, or ML Kit on-device translation when the language pack is available.</string>
+    <string name="settings_audio_desc">Every translation plays automatically at normal speed. Replay is 1.0×; Slow is 0.7× using your device’s Text-to-Speech voice for the selected language.</string>
+    <string name="settings_about_body">LexiPulse is an offline-first translator and vocabulary trainer for German, English, French, Spanish, Italian, Turkish and Arabic. Every result shows where it came from: the bundled offline dictionary, a bundled context pack with examples, or ML Kit on-device translation when the language pack is available.</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_license">Open source under the MIT License</string>
     <string name="settings_offline_title">Works offline</string>
-    <string name="settings_offline_desc">Your history, dictionary, and quizzes live on your device. Only the optional ML Kit language pack needs a connection the first time.</string>
+    <string name="settings_offline_desc">Your history, dictionary, and quizzes live on your device. German and English work fully offline; French, Spanish, Italian, and Turkish use the on-device ML Kit pack, which needs a connection once.</string>
 
     <!-- Quiz -->
     <string name="quiz_title">Quiz</string>
@@ -207,13 +207,29 @@
     <string name="practice_from_history">Practice from History</string>
     <string name="practice_from_history_hint">Jump straight into a 3-step review of this word.</string>
     <string name="provider_context_pack">Context Pack</string>
-    <string name="provider_offline_desc">Bundled offline dictionary · works without internet</string>
+    <string name="provider_offline_desc">Bundled offline dictionary (German &amp; English) · works without internet</string>
     <string name="provider_context_pack_desc">Bundled context pack · examples and nuance included</string>
     <string name="provider_mlkit_desc">On-device ML Kit · translation only, no rich context</string>
-    <string name="swap_languages_cd">Swap German and English</string>
+    <string name="swap_languages_cd">Swap source and target languages</string>
     <string name="settings_sources_title">Translation sources</string>
-    <string name="settings_sources_offline_desc">Common words and phrases with grammar hints and examples.</string>
-    <string name="settings_sources_context_desc">Extra topical words with example sentences and nuance notes.</string>
-    <string name="settings_sources_mlkit_desc">Any other word, translated on-device (language pack downloads once).</string>
+    <string name="settings_sources_offline_desc">German and English words and phrases with grammar hints and examples.</string>
+    <string name="settings_sources_context_desc">Extra German and English topical words with example sentences and nuance notes.</string>
+    <string name="settings_sources_mlkit_desc">French, Spanish, Italian, Turkish and any other word, translated on-device (language pack downloads once).</string>
     <string name="settings_sources_remote_off">Remote context provider: not configured. LexiPulse falls back to on-device sources and never sends your words anywhere.</string>
+
+    <!-- LexiPulse v0.3.0: more source languages, Arabic swap and guardrails -->
+    <string name="language_french">Français</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_turkish">Türkçe</string>
+    <string name="source_french">French</string>
+    <string name="source_spanish">Spanish</string>
+    <string name="source_italian">Italian</string>
+    <string name="source_turkish">Turkish</string>
+    <string name="source_arabic">Arabic</string>
+    <string name="source_select_cd">Choose source language</string>
+    <string name="error_no_offline_dictionary">There’s no offline dictionary for %1$s yet. Connect once so the on-device %1$s → %2$s language pack can download, then try again.</string>
+    <string name="tts_language_unavailable">No voice is installed for this language. You can still read the translation.</string>
+    <string name="quiz_special_keys">Special characters</string>
+    <string name="result_reverse_not_saved">Arabic → foreign translations are for quick reference only — they aren’t added to vocabulary history.</string>
 </resources>

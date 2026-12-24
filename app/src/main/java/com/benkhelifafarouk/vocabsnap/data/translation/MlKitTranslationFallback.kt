@@ -43,6 +43,10 @@ class MlKitTranslationFallback : MachineTranslationFallback {
     private fun mlKitLanguage(languageTag: String): String? = when (languageTag) {
         Languages.GERMAN -> TranslateLanguage.GERMAN
         Languages.ENGLISH -> TranslateLanguage.ENGLISH
+        Languages.FRENCH -> TranslateLanguage.FRENCH
+        Languages.SPANISH -> TranslateLanguage.SPANISH
+        Languages.ITALIAN -> TranslateLanguage.ITALIAN
+        Languages.TURKISH -> TranslateLanguage.TURKISH
         Languages.ARABIC -> TranslateLanguage.ARABIC
         else -> null
     }

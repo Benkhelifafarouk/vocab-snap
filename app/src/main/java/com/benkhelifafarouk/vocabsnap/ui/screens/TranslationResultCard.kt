@@ -59,6 +59,7 @@ import com.benkhelifafarouk.vocabsnap.data.translation.ExampleSentence
 import com.benkhelifafarouk.vocabsnap.data.translation.NounInfo
 import com.benkhelifafarouk.vocabsnap.data.translation.PartOfSpeech
 import com.benkhelifafarouk.vocabsnap.data.translation.TranslationProvider
+import com.benkhelifafarouk.vocabsnap.domain.Languages
 import com.benkhelifafarouk.vocabsnap.ui.TranslateResultUi
 import com.benkhelifafarouk.vocabsnap.ui.components.AppCard
 import com.benkhelifafarouk.vocabsnap.ui.components.DirectionalText
@@ -122,6 +123,9 @@ fun TranslationResultCard(
         },
     )
     val starred = savedWord?.starred ?: false
+    val savedWordId = result.savedWordId
+    val targetIsRtl = result.targetLanguage == Languages.ARABIC
+    val sourceIsRtl = result.sourceLanguage == Languages.ARABIC
 
     AppCard(
         modifier = modifier.fillMaxWidth(),
@@ -150,7 +154,7 @@ fun TranslationResultCard(
             ) {
                 DirectionalText(
                     text = result.word,
-                    isRtl = false,
+                    isRtl = sourceIsRtl,
                     style = MaterialTheme.typography.headlineMedium,
                     color = TextPrimary,
                     textAlign = TextAlign.Start,
@@ -170,7 +174,7 @@ fun TranslationResultCard(
             Spacer(Modifier.height(8.dp))
             DirectionalText(
                 text = result.translationArabic,
-                isRtl = true,
+                isRtl = targetIsRtl,
                 modifier = Modifier.fillMaxWidth(),
                 style = MaterialTheme.typography.displayMedium,
                 color = Mint,
@@ -188,7 +192,7 @@ fun TranslationResultCard(
                 ChipSection(
                     label = stringResource(R.string.result_also_means),
                     chips = result.alternatives,
-                    isRtl = true,
+                    isRtl = targetIsRtl,
                     accent = Mint,
                 )
             }
@@ -197,7 +201,7 @@ fun TranslationResultCard(
                 ChipSection(
                     label = stringResource(R.string.result_synonyms),
                     chips = result.synonyms,
-                    isRtl = false,
+                    isRtl = sourceIsRtl,
                     accent = Sky,
                 )
             }
@@ -221,7 +225,11 @@ fun TranslationResultCard(
             } else {
                 result.examples.take(2).forEachIndexed { index, example ->
                     if (index > 0) Spacer(Modifier.height(10.dp))
-                    ExampleRow(example = example)
+                    ExampleRow(
+                        example = example,
+                        sourceIsRtl = sourceIsRtl,
+                        targetIsRtl = targetIsRtl,
+                    )
                 }
             }
 
@@ -272,63 +280,80 @@ fun TranslationResultCard(
                     onClick = { shareText(context, buildShareText(result)) },
                     modifier = Modifier.weight(1f),
                 )
-                ActionButton(
-                    icon = Icons.Rounded.Star,
-                    label = stringResource(
-                        if (starred) R.string.result_action_saved else R.string.result_action_save,
-                    ),
-                    accent = if (starred) Amber else TextPrimary,
-                    selected = starred,
-                    onClick = { onToggleStar(result.savedWordId) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = null,
-                    tint = Mint,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = if (result.isNew) {
-                        stringResource(R.string.result_saved_new)
-                    } else {
-                        stringResource(R.string.result_saved_again, result.searchCount)
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextSecondary,
-                )
-            }
-            if (tts.status is TtsStatus.Unavailable) {
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.Top) {
-                    Icon(
-                        imageVector = Icons.Rounded.Warning,
-                        contentDescription = null,
-                        tint = Coral,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.tts_unavailable),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Coral,
+                if (savedWordId != null) {
+                    ActionButton(
+                        icon = Icons.Rounded.Star,
+                        label = stringResource(
+                            if (starred) R.string.result_action_saved else R.string.result_action_save,
+                        ),
+                        accent = if (starred) Amber else TextPrimary,
+                        selected = starred,
+                        onClick = { onToggleStar(savedWordId) },
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
 
-            Spacer(Modifier.height(14.dp))
-            PracticeButton(onClick = { onPractice(result.savedWordId) })
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = stringResource(R.string.practice_from_history_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextSecondary,
-            )
+            Spacer(Modifier.height(12.dp))
+            if (savedWordId != null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = Mint,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = if (result.isNew) {
+                            stringResource(R.string.result_saved_new)
+                        } else {
+                            stringResource(R.string.result_saved_again, result.searchCount)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextSecondary,
+                    )
+                }
+            } else {
+                Row(verticalAlignment = Alignment.Top) {
+                    Icon(
+                        imageVector = Icons.Rounded.Info,
+                        contentDescription = null,
+                        tint = Sky,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.result_reverse_not_saved),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextSecondary,
+                    )
+                }
+            }
+            when (tts.status) {
+                TtsStatus.Unavailable -> {
+                    Spacer(Modifier.height(8.dp))
+                    TtsWarning(text = stringResource(R.string.tts_unavailable))
+                }
+
+                TtsStatus.LanguageUnavailable -> {
+                    Spacer(Modifier.height(8.dp))
+                    TtsWarning(text = stringResource(R.string.tts_language_unavailable))
+                }
+
+                else -> Unit
+            }
+
+            if (savedWordId != null) {
+                Spacer(Modifier.height(14.dp))
+                PracticeButton(onClick = { onPractice(savedWordId) })
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.practice_from_history_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary,
+                )
+            }
 
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.Top) {
@@ -568,7 +593,29 @@ private fun SectionLabel(icon: ImageVector, text: String, accent: Color) {
 }
 
 @Composable
-private fun ExampleRow(example: ExampleSentence) {
+private fun TtsWarning(text: String) {
+    Row(verticalAlignment = Alignment.Top) {
+        Icon(
+            imageVector = Icons.Rounded.Warning,
+            contentDescription = null,
+            tint = Coral,
+            modifier = Modifier.size(16.dp),
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodySmall,
+            color = Coral,
+        )
+    }
+}
+
+@Composable
+private fun ExampleRow(
+    example: ExampleSentence,
+    sourceIsRtl: Boolean,
+    targetIsRtl: Boolean,
+) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.Top) {
             Box(
@@ -581,7 +628,7 @@ private fun ExampleRow(example: ExampleSentence) {
             Spacer(Modifier.width(8.dp))
             DirectionalText(
                 text = example.source,
-                isRtl = false,
+                isRtl = sourceIsRtl,
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextPrimary,
                 modifier = Modifier.weight(1f),
@@ -590,7 +637,7 @@ private fun ExampleRow(example: ExampleSentence) {
         Spacer(Modifier.height(3.dp))
         DirectionalText(
             text = example.arabic,
-            isRtl = true,
+            isRtl = targetIsRtl,
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary,
             modifier = Modifier

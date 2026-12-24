@@ -120,12 +120,12 @@
     <string name="settings_quiz_current">التفعيل الحالي: كل %1$d كلمات جديدة</string>
     <string name="settings_quiz_note">تغيير هذا الخيار يعيد ضبط دعوة الاختبار للدفعة الحالية.</string>
     <string name="settings_audio_title">النطق</string>
-    <string name="settings_audio_desc">تُنطق كل ترجمة تلقائيًا بالسرعة العادية. إعادة = 1.0×، وبطيء = 0.7× باستخدام صوت تحويل النص إلى كلام على جهازك للألمانية أو الإنجليزية.</string>
-    <string name="settings_about_body">LexiPulse مترجم ومدرّب مفردات يعمل دون اتصال أولًا. تُظهر كل نتيجة مصدرها: القاموس المضمّن دون اتصال، أو حزمة سياق مضمّنة مع أمثلة، أو ترجمة ML Kit على الجهاز عند توفر حزمة اللغة.</string>
+    <string name="settings_audio_desc">تُنطق كل ترجمة تلقائيًا بالسرعة العادية. إعادة = 1.0×، وبطيء = 0.7× باستخدام صوت تحويل النص إلى كلام على جهازك للغة المختارة.</string>
+    <string name="settings_about_body">LexiPulse مترجم ومدرّب مفردات يعمل دون اتصال أولًا للألمانية والإنجليزية والفرنسية والإسبانية والإيطالية والتركية والعربية. تُظهر كل نتيجة مصدرها: القاموس المضمّن دون اتصال، أو حزمة سياق مضمّنة مع أمثلة، أو ترجمة ML Kit على الجهاز عند توفر حزمة اللغة.</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="settings_license">مفتوح المصدر بموجب رخصة MIT</string>
     <string name="settings_offline_title">يعمل دون اتصال</string>
-    <string name="settings_offline_desc">سجلك وقاموسك واختباراتك على جهازك. حزمة ML Kit الاختيارية وحدها تحتاج إلى اتصال في المرة الأولى.</string>
+    <string name="settings_offline_desc">سجلك وقاموسك واختباراتك على جهازك. الألمانية والإنجليزية تعملان دون اتصال بالكامل؛ أما الفرنسية والإسبانية والإيطالية والتركية فتستخدم حزمة ML Kit على الجهاز وتحتاج إلى اتصال في المرة الأولى.</string>
 
     <!-- الاختبار -->
     <string name="quiz_title">اختبار</string>
@@ -207,13 +207,29 @@
     <string name="practice_from_history">تدرّب من السجل</string>
     <string name="practice_from_history_hint">انتقل مباشرة إلى مراجعة من ثلاث خطوات لهذه الكلمة.</string>
     <string name="provider_context_pack">حزمة سياق</string>
-    <string name="provider_offline_desc">قاموس مضمّن يعمل دون اتصال</string>
+    <string name="provider_offline_desc">قاموس مضمّن يعمل دون اتصال (الألمانية والإنجليزية)</string>
     <string name="provider_context_pack_desc">حزمة سياق مضمّنة · تتضمن أمثلة وفروقًا دلالية</string>
     <string name="provider_mlkit_desc">ML Kit على الجهاز · ترجمة فقط دون سياق</string>
-    <string name="swap_languages_cd">تبديل الألمانية والإنجليزية</string>
+    <string name="swap_languages_cd">تبديل لغة المصدر والهدف</string>
     <string name="settings_sources_title">مصادر الترجمة</string>
-    <string name="settings_sources_offline_desc">كلمات وعبارات شائعة مع إشارات نحوية وأمثلة.</string>
-    <string name="settings_sources_context_desc">كلمات موضوعية إضافية مع جمل أمثلة وملاحظات دلالية.</string>
-    <string name="settings_sources_mlkit_desc">أي كلمة أخرى تُترجم على الجهاز (تُنزَّل حزمة اللغة مرة واحدة).</string>
+    <string name="settings_sources_offline_desc">كلمات وعبارات ألمانية وإنجليزية شائعة مع إشارات نحوية وأمثلة.</string>
+    <string name="settings_sources_context_desc">كلمات موضوعية إضافية بالألمانية والإنجليزية مع جمل أمثلة وملاحظات دلالية.</string>
+    <string name="settings_sources_mlkit_desc">الفرنسية والإسبانية والإيطالية والتركية وأي كلمة أخرى تُترجم على الجهاز (تُنزَّل حزمة اللغة مرة واحدة).</string>
     <string name="settings_sources_remote_off">مزوّد السياق البعيد: غير مُهيأ. يعتمد LexiPulse على المصادر المحلية ولا يرسل كلماتك إلى أي مكان.</string>
+
+    <!-- LexiPulse v0.3.0: مزيد من لغات المصدر وتبديل العربية وضوابط الجودة -->
+    <string name="language_french">الفرنسية</string>
+    <string name="language_spanish">الإسبانية</string>
+    <string name="language_italian">الإيطالية</string>
+    <string name="language_turkish">التركية</string>
+    <string name="source_french">الفرنسية</string>
+    <string name="source_spanish">الإسبانية</string>
+    <string name="source_italian">الإيطالية</string>
+    <string name="source_turkish">التركية</string>
+    <string name="source_arabic">العربية</string>
+    <string name="source_select_cd">اختر لغة المصدر</string>
+    <string name="error_no_offline_dictionary">لا يوجد قاموس دون اتصال للغة %1$s بعد. اتصل بالإنترنت مرة واحدة لتنزيل حزمة %1$s → %2$s على الجهاز، ثم حاول مجددًا.</string>
+    <string name="tts_language_unavailable">لا يوجد صوت مثبّت لهذه اللغة. يمكنك قراءة الترجمة رغم ذلك.</string>
+    <string name="quiz_special_keys">رموز خاصة</string>
+    <string name="result_reverse_not_saved">الترجمة من العربية إلى اللغات الأخرى للاطّلاع السريع فقط ولا تُضاف إلى سجل المفردات.</string>
 </resources>

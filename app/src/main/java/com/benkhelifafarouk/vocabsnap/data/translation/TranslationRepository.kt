@@ -18,6 +18,9 @@ enum class TranslationProvider {
 enum class TranslationFailureReason {
     EMPTY_INPUT,
     UNSUPPORTED_LANGUAGE,
+
+    /** The pair is supported, but the source (or reverse target) has no bundled lexicon. */
+    NO_OFFLINE_DICTIONARY,
     OFFLINE_WORD_NOT_FOUND,
     MODEL_UNAVAILABLE,
     UNKNOWN,

@@ -16,7 +16,12 @@ data class SpeakRequest(
 sealed interface TtsStatus {
     data object Initializing : TtsStatus
     data object Ready : TtsStatus
+
+    /** The engine is missing/broken. */
     data object Unavailable : TtsStatus
+
+    /** The engine works, but has no voice installed for the requested language. */
+    data object LanguageUnavailable : TtsStatus
 }
 
 /**
@@ -63,16 +68,12 @@ class TtsController(context: Context) {
 
     private fun speakNow(request: SpeakRequest) {
         val engine = tts ?: return
-        val locale = when (request.languageTag) {
-            "de" -> Locale.GERMANY
-            "en" -> Locale.US
-            else -> Locale.forLanguageTag(request.languageTag)
-        }
+        val locale = localeFor(request.languageTag)
         val languageResult = engine.setLanguage(locale)
         if (languageResult == TextToSpeech.LANG_MISSING_DATA ||
             languageResult == TextToSpeech.LANG_NOT_SUPPORTED
         ) {
-            status = TtsStatus.Unavailable
+            status = TtsStatus.LanguageUnavailable
             return
         }
         status = TtsStatus.Ready
@@ -94,5 +95,16 @@ class TtsController(context: Context) {
     companion object {
         const val NORMAL_RATE = 1.0f
         const val SLOW_RATE = 0.7f
+
+        fun localeFor(languageTag: String): Locale = when (languageTag) {
+            "de" -> Locale.GERMANY
+            "en" -> Locale.US
+            "fr" -> Locale.FRANCE
+            "es" -> Locale.forLanguageTag("es-ES")
+            "it" -> Locale.ITALY
+            "tr" -> Locale.forLanguageTag("tr-TR")
+            "ar" -> Locale.forLanguageTag("ar")
+            else -> Locale.forLanguageTag(languageTag)
+        }
     }
 }

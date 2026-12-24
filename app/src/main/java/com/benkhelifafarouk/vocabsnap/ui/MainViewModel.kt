@@ -42,6 +42,7 @@ data class TranslateResultUi(
     val normalizedWord: String,
     val translationArabic: String,
     val sourceLanguage: String,
+    val targetLanguage: String,
     val provider: TranslationProvider,
     val partOfSpeech: PartOfSpeech,
     val noun: NounInfo?,
@@ -51,11 +52,13 @@ data class TranslateResultUi(
     val nuance: String?,
     val isNew: Boolean,
     val searchCount: Int,
-    val savedWordId: Long,
+    /** Null for reverse (Arabic -> foreign) results, which are translation-only. */
+    val savedWordId: Long?,
 )
 
 data class TranslateUiState(
     val sourceLanguage: String = Languages.DEFAULT_SOURCE,
+    val targetLanguage: String = Languages.TARGET,
     val query: String = "",
     val isLoading: Boolean = false,
     val result: TranslateResultUi? = null,
@@ -137,19 +140,43 @@ class MainViewModel(
         _translateState.update { it.copy(query = value, result = null, error = null) }
     }
 
+    /**
+     * Picks a source language. Foreign sources always translate into Arabic (the default
+     * target). Choosing Arabic flips the current foreign source into the target slot, so
+     * Arabic -> foreign works without a separate target picker.
+     */
     fun onSourceLanguageChange(language: String) {
         if (!Languages.isSupportedSource(language)) return
-        _translateState.update {
-            if (it.isLoading) it else it.copy(sourceLanguage = language, result = null, error = null)
+        _translateState.update { state ->
+            if (state.isLoading) return@update state
+            val nextTarget = when {
+                language == Languages.ARABIC && state.sourceLanguage != Languages.ARABIC -> state.sourceLanguage
+                language == Languages.ARABIC -> state.targetLanguage
+                else -> Languages.TARGET
+            }
+            state.copy(
+                sourceLanguage = language,
+                targetLanguage = nextTarget,
+                result = null,
+                error = null,
+            )
         }
     }
 
-    /** Quick German ↔ English toggle between the source chip and the Arabic target. */
-    fun swapSourceLanguage() {
-        val current = _translateState.value
-        if (current.isLoading) return
-        val next = if (current.sourceLanguage == Languages.GERMAN) Languages.ENGLISH else Languages.GERMAN
-        _translateState.update { it.copy(sourceLanguage = next, result = null, error = null) }
+    /** Swaps source and target: foreign -> Arabic becomes Arabic -> foreign and back. */
+    fun swapLanguages() {
+        _translateState.update { state ->
+            if (state.isLoading) return@update state
+            val nextSource = state.targetLanguage
+            val nextTarget = state.sourceLanguage
+            if (!Languages.isSupportedPair(nextSource, nextTarget)) return@update state
+            state.copy(
+                sourceLanguage = nextSource,
+                targetLanguage = nextTarget,
+                result = null,
+                error = null,
+            )
+        }
     }
 
     fun translate() {
@@ -163,11 +190,12 @@ class MainViewModel(
             return
         }
         val sourceLanguage = current.sourceLanguage
+        val targetLanguage = current.targetLanguage
         _translateState.update { it.copy(isLoading = true, result = null, error = null) }
 
         viewModelScope.launch {
             val translation = try {
-                translationRepository.translate(cleaned, sourceLanguage, Languages.TARGET)
+                translationRepository.translate(cleaned, sourceLanguage, targetLanguage)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Throwable) {
@@ -183,19 +211,26 @@ class MainViewModel(
 
                 is TranslationResult.Success -> {
                     try {
-                        val saved = vocabRepository.saveSearch(
-                            rawWord = cleaned,
-                            sourceLanguage = sourceLanguage,
-                            translationArabic = translation.translatedText,
-                            now = System.currentTimeMillis(),
-                        )
+                        // Only foreign -> Arabic words join vocabulary history and the quiz;
+                        // reverse (Arabic -> foreign) results are translation-only.
+                        val saved = if (targetLanguage == Languages.TARGET) {
+                            vocabRepository.saveSearch(
+                                rawWord = cleaned,
+                                sourceLanguage = sourceLanguage,
+                                translationArabic = translation.translatedText,
+                                now = System.currentTimeMillis(),
+                            )
+                        } else {
+                            null
+                        }
                         val entry = translation.entry
                         val result = TranslateResultUi(
                             eventId = ++eventCounter,
-                            word = saved.word.word,
-                            normalizedWord = saved.word.normalizedWord,
-                            translationArabic = saved.word.translationArabic,
+                            word = saved?.word?.word ?: cleaned,
+                            normalizedWord = saved?.word?.normalizedWord ?: TextNormalizer.wordKey(cleaned),
+                            translationArabic = translation.translatedText,
                             sourceLanguage = sourceLanguage,
+                            targetLanguage = targetLanguage,
                             provider = translation.provider,
                             partOfSpeech = entry.partOfSpeech,
                             noun = entry.noun,
@@ -203,16 +238,16 @@ class MainViewModel(
                             synonyms = entry.synonyms,
                             alternatives = entry.alternatives,
                             nuance = entry.nuance,
-                            isNew = saved.isNew,
-                            searchCount = saved.word.searchCount,
-                            savedWordId = saved.word.id,
+                            isNew = saved?.isNew ?: false,
+                            searchCount = saved?.word?.searchCount ?: 0,
+                            savedWordId = saved?.word?.id,
                         )
                         _translateState.update {
                             it.copy(isLoading = false, result = result, error = null)
                         }
                         _speakEvents.trySend(
                             SpeakRequest(
-                                text = saved.word.word,
+                                text = result.word,
                                 languageTag = sourceLanguage,
                                 slow = false,
                             ),

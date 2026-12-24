@@ -143,15 +143,74 @@ class LocaleParityTest {
     }
 
     @Test
-    fun versionAndPackageStayCompatibleWithV010() {
-        // Same applicationId + same debug signing key => v0.2.0 installs in place over v0.1.0-mvp.
+    fun v030StringsExistInEveryLocale() {
+        val required = listOf(
+            "language_french", "language_spanish", "language_italian", "language_turkish",
+            "source_french", "source_spanish", "source_italian", "source_turkish", "source_arabic",
+            "source_select_cd",
+            "error_no_offline_dictionary", "tts_language_unavailable",
+            "quiz_special_keys", "result_reverse_not_saved",
+        )
+        locales.forEach { dir ->
+            val strings = readStrings(dir)
+            required.forEach { key ->
+                assertTrue("missing v0.3.0 string '$key' in $dir", strings.containsKey(key))
+            }
+            // Every source language in the selector must have a native label and a sentence name.
+            listOf("german", "english", "french", "spanish", "italian", "turkish", "arabic").forEach { name ->
+                assertTrue("missing language_$name in $dir", strings.containsKey("language_$name"))
+                assertTrue("missing source_$name in $dir", strings.containsKey("source_$name"))
+            }
+            // Language names must be distinct within each locale so the picker is unambiguous.
+            val nativeNames = listOf(
+                "language_german", "language_english", "language_french", "language_spanish",
+                "language_italian", "language_turkish", "language_arabic",
+            ).map { strings.getValue(it) }
+            assertEquals("native language labels should be distinct in $dir", 7, nativeNames.toSet().size)
+            val sentenceNames = listOf(
+                "source_german", "source_english", "source_french", "source_spanish",
+                "source_italian", "source_turkish", "source_arabic",
+            ).map { strings.getValue(it) }
+            assertEquals("sentence language names should be distinct in $dir", 7, sentenceNames.toSet().size)
+        }
+    }
+
+    @Test
+    fun iconUsesLayeredCardsOpposingArrowsAndPulseMotif() {
+        val foreground = moduleFile("src/main/res/drawable/ic_launcher_foreground.xml").readText()
+        val background = moduleFile("src/main/res/drawable/ic_launcher_background.xml").readText()
+        val monochrome = moduleFile("src/main/res/drawable/ic_launcher_monochrome.xml").readText()
+
+        // Blue gradient background.
+        assertTrue(background.contains("#FF0A1836"))
+        assertTrue(background.contains("#FF1E52C8"))
+        // Layered cards: blue gradient back card + white front card + tinted left pane.
+        assertTrue(foreground.contains("#FF82B8FF"))
+        assertTrue(foreground.contains("#FFF7FAFF"))
+        assertTrue(foreground.contains("#FFD6E6FF"))
+        // Opposing curved swap arrows: light blue + coral, both using 27-radius arcs.
+        assertTrue(foreground.contains("#FF8FC2FF"))
+        assertTrue(foreground.contains("#FFFF7A59"))
+        assertEquals("two curved swap arrows expected", 2, Regex("A27,27 0 0 1").findAll(foreground).count())
+        // Central pulse bars: blue sides + coral centre.
+        assertTrue(foreground.contains("#FF1D4ED8"))
+        assertTrue(foreground.contains("#FFFF6B5A"))
+        assertTrue(foreground.contains("M50,51.5 V64.5"))
+        // Monochrome layer keeps the pulse bars as evenOdd cut-outs plus both arrow arcs.
+        assertTrue(monochrome.contains("evenOdd"))
+        assertEquals("two curved swap arrows expected in monochrome", 2, Regex("A27,27 0 0 1").findAll(monochrome).count())
+    }
+
+    @Test
+    fun versionAndPackageStayCompatibleWithV020() {
+        // Same applicationId + same debug signing key => v0.3.0 installs in place over v0.2.0.
         assertEquals("com.benkhelifafarouk.vocabsnap", BuildConfig.APPLICATION_ID)
-        assertEquals("0.2.0", BuildConfig.VERSION_NAME)
-        assertEquals(2, BuildConfig.VERSION_CODE)
+        assertEquals("0.3.0", BuildConfig.VERSION_NAME)
+        assertEquals(3, BuildConfig.VERSION_CODE)
 
         val gradle = moduleFile("build.gradle.kts").readText()
-        assertTrue(gradle.contains("versionName = \"0.2.0\""))
-        assertTrue(gradle.contains("versionCode = 2"))
+        assertTrue(gradle.contains("versionName = \"0.3.0\""))
+        assertTrue(gradle.contains("versionCode = 3"))
         assertTrue(gradle.contains("applicationId = \"com.benkhelifafarouk.vocabsnap\""))
     }
 }

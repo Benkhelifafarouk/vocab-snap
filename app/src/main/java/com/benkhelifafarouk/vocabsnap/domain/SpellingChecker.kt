@@ -36,10 +36,14 @@ object SpellingChecker {
     private val whitespace = Regex("\\s+")
 
     fun normalize(text: String, language: String): String {
-        val cleaned = Normalizer.normalize(text.replace('\u00A0', ' '), Normalizer.Form.NFC)
-            .trim()
-            .replace(whitespace, " ")
-            .lowercase(Locale.ROOT)
+        val base = text.replace('\u00A0', ' ').trim().replace(whitespace, " ")
+        val preprocessed = if (language == Languages.TURKISH) {
+            // Turkish dotted/dotless i must be folded before the locale-independent lowercase.
+            base.replace('İ', 'i').replace('I', 'ı')
+        } else {
+            base
+        }
+        val cleaned = Normalizer.normalize(preprocessed, Normalizer.Form.NFC).lowercase(Locale.ROOT)
         return when (language) {
             Languages.GERMAN -> buildString {
                 for (ch in cleaned) {
@@ -53,7 +57,7 @@ object SpellingChecker {
                 }
             }
 
-            Languages.ENGLISH -> cleaned.replace('’', '\'').replace('‘', '\'')
+            Languages.ENGLISH, Languages.FRENCH -> cleaned.replace('’', '\'').replace('‘', '\'')
             else -> cleaned
         }
     }

@@ -22,17 +22,24 @@ class TranslationRepositoryTest {
     private class RecordingFallback(
         private val translated: String? = null,
         private val failure: Throwable? = null,
+        private val byPair: Map<String, String> = emptyMap(),
     ) : MachineTranslationFallback {
         var calls: Int = 0
             private set
         var lastText: String? = null
             private set
+        var lastSource: String? = null
+            private set
+        var lastTarget: String? = null
+            private set
 
         override suspend fun translate(text: String, sourceLanguage: String, targetLanguage: String): String? {
             calls++
             lastText = text
+            lastSource = sourceLanguage
+            lastTarget = targetLanguage
             failure?.let { throw it }
-            return translated
+            return byPair["$sourceLanguage>$targetLanguage"] ?: translated
         }
     }
 
@@ -44,10 +51,16 @@ class TranslationRepositoryTest {
             private set
         var lastText: String? = null
             private set
+        var lastSource: String? = null
+            private set
+        var lastTarget: String? = null
+            private set
 
         override suspend fun lookup(text: String, sourceLanguage: String, targetLanguage: String): ContextEnrichment? {
             calls++
             lastText = text
+            lastSource = sourceLanguage
+            lastTarget = targetLanguage
             failure?.let { throw it }
             return enrichment
         }
@@ -271,16 +284,245 @@ class TranslationRepositoryTest {
         val context = FakeContextProvider(enrichment = contextEnrichment)
         val repository = DefaultTranslationRepository(fallback, context)
 
-        assertEquals(
-            TranslationResult.Unavailable(TranslationFailureReason.UNSUPPORTED_LANGUAGE),
-            repository.translate("Hund", "fr", "ar"),
-        )
-        assertEquals(
-            TranslationResult.Unavailable(TranslationFailureReason.UNSUPPORTED_LANGUAGE),
-            repository.translate("Hund", "de", "en"),
-        )
+        // Unknown language codes, same-language pairs, and foreign -> foreign are rejected.
+        listOf(
+            Triple("Hund", "xx", "ar"),
+            Triple("Hund", "de", "de"),
+            Triple("Hund", "ar", "ar"),
+            Triple("Hund", "de", "en"),
+            Triple("Hund", "fr", "de"),
+            Triple("Hund", "ar", "xx"),
+        ).forEach { (text, source, target) ->
+            assertEquals(
+                "expected $source -> $target to be rejected",
+                TranslationResult.Unavailable(TranslationFailureReason.UNSUPPORTED_LANGUAGE),
+                repository.translate(text, source, target),
+            )
+        }
         assertEquals(0, fallback.calls)
         assertEquals(0, context.calls)
+    }
+
+    // ── v0.3.0: expanded source languages, reverse mode and guardrails ──
+
+    @Test
+    fun newSourceLanguages_routeThroughOnDeviceFallbackWithHonestBadge() = runTest {
+        val fallback = RecordingFallback(
+            byPair = mapOf(
+                "fr>ar" to "مرحبًا",
+                "es>ar" to "أهلًا",
+                "it>ar" to "سلام",
+                "tr>ar" to "مرحبًا",
+            ),
+        )
+        val context = FakeContextProvider(enrichment = null)
+        val repository = DefaultTranslationRepository(fallback, context)
+
+        listOf(
+            Triple("bonjour", "fr", "مرحبًا"),
+            Triple("hola", "es", "أهلًا"),
+            Triple("ciao", "it", "سلام"),
+            Triple("merhaba", "tr", "مرحبًا"),
+        ).forEach { (text, language, expected) ->
+            val contextCallsBefore = context.calls
+            val result = success(repository.translate(text, language, "ar"))
+            assertEquals(TranslationProvider.ML_KIT_ON_DEVICE, result.provider)
+            assertEquals(expected, result.translatedText)
+            assertEquals(language, fallback.lastSource)
+            assertEquals("ar", fallback.lastTarget)
+            assertEquals("$language -> ar should try the context provider first", contextCallsBefore + 1, context.calls)
+            // ML Kit results must not pretend to have curated context.
+            assertTrue(!result.entry.hasRichContext)
+            assertNull(result.entry.noun)
+            assertEquals(PartOfSpeech.OTHER, result.entry.partOfSpeech)
+        }
+        assertEquals(4, fallback.calls)
+    }
+
+    @Test
+    fun onDeviceFallback_receivesTheRequestedLanguagePair() = runTest {
+        val fallback = RecordingFallback(translated = "مرحبا")
+        val repository = DefaultTranslationRepository(fallback)
+
+        success(repository.translate("Bonjour", "fr", "ar"))
+
+        assertEquals("fr", fallback.lastSource)
+        assertEquals("ar", fallback.lastTarget)
+        assertEquals("Bonjour", fallback.lastText)
+    }
+
+    @Test
+    fun arabicToGerman_usesReversedOfflineLexicon() = runTest {
+        val fallback = RecordingFallback(translated = "should not be used")
+        val repository = DefaultTranslationRepository(fallback, contextProvider = null)
+
+        val result = success(repository.translate("كلب", "ar", "de"))
+
+        assertEquals(TranslationProvider.OFFLINE_DICTIONARY, result.provider)
+        assertEquals("Hund", result.translatedText)
+        assertEquals("كلب", result.entry.source)
+        assertEquals(PartOfSpeech.NOUN, result.entry.partOfSpeech)
+        assertEquals("der", result.entry.noun?.article)
+        assertEquals("die Hunde", result.entry.noun?.plural)
+        assertTrue(result.entry.examples.isNotEmpty())
+        // Examples are swapped so the Arabic side is the source and German the meaning.
+        assertEquals("الكلب يلعب في الحديقة.", result.entry.examples.first().source)
+        assertEquals("Der Hund spielt im Garten.", result.entry.examples.first().arabic)
+        assertTrue(result.entry.synonyms.contains("Köter"))
+        assertTrue(result.entry.alternatives.isEmpty())
+        assertEquals(0, fallback.calls)
+    }
+
+    @Test
+    fun arabicToEnglish_usesReversedOfflineLexicon() = runTest {
+        val fallback = RecordingFallback(translated = "should not be used")
+        val repository = DefaultTranslationRepository(fallback, contextProvider = null)
+
+        val result = success(repository.translate("مستشفى", "ar", "en"))
+
+        assertEquals(TranslationProvider.OFFLINE_DICTIONARY, result.provider)
+        assertEquals("hospital", result.translatedText)
+        assertEquals(PartOfSpeech.NOUN, result.entry.partOfSpeech)
+        assertEquals("hospitals", result.entry.noun?.plural)
+        assertEquals("He is in the hospital.", result.entry.examples.first().arabic)
+        assertEquals(0, fallback.calls)
+    }
+
+    @Test
+    fun arabicToGerman_prefersContextPackBeforeOnDeviceFallback() = runTest {
+        val fallback = RecordingFallback(translated = "should not be used")
+        val context = FakeContextProvider(
+            enrichment = ContextEnrichment(
+                translatedText = "Aufzug",
+                partOfSpeech = PartOfSpeech.NOUN,
+                noun = NounInfo(article = "der", plural = "die Aufzüge"),
+                examples = listOf(ExampleSentence("المصعد معطل.", "Der Aufzug ist kaputt.")),
+            ),
+        )
+        val repository = DefaultTranslationRepository(fallback, context)
+
+        val result = success(repository.translate("مصعد", "ar", "de"))
+
+        assertEquals(TranslationProvider.CONTEXT_PACK, result.provider)
+        assertEquals("Aufzug", result.translatedText)
+        assertEquals("ar", context.lastSource)
+        assertEquals("de", context.lastTarget)
+        assertEquals(0, fallback.calls)
+    }
+
+    @Test
+    fun arabicToFrench_usesOnDeviceFallback() = runTest {
+        val fallback = RecordingFallback(byPair = mapOf("ar>fr" to "chien"))
+        val repository = DefaultTranslationRepository(fallback)
+
+        val result = success(repository.translate("كلب", "ar", "fr"))
+
+        assertEquals(TranslationProvider.ML_KIT_ON_DEVICE, result.provider)
+        assertEquals("chien", result.translatedText)
+        assertEquals("ar", fallback.lastSource)
+        assertEquals("fr", fallback.lastTarget)
+    }
+
+    @Test
+    fun pairsWithoutBundledLexicon_reportNoOfflineDictionaryWhenFallbackMissing() = runTest {
+        val repository = DefaultTranslationRepository(fallback = null, contextProvider = null)
+
+        // French/Spanish/Italian/Turkish have no bundled lexicon.
+        listOf("fr", "es", "it", "tr").forEach { language ->
+            assertEquals(
+                "expected $language -> ar to need the language pack",
+                TranslationResult.Unavailable(TranslationFailureReason.NO_OFFLINE_DICTIONARY),
+                repository.translate("bonjour", language, "ar"),
+            )
+        }
+        // Arabic -> French/Spanish/Italian/Turkish have no reversed lexicon either.
+        listOf("fr", "es", "it", "tr").forEach { language ->
+            assertEquals(
+                TranslationResult.Unavailable(TranslationFailureReason.NO_OFFLINE_DICTIONARY),
+                repository.translate("مرحبا", "ar", language),
+            )
+        }
+        // German/English do have an offline dictionary, so a miss is a normal offline miss.
+        assertEquals(
+            TranslationResult.Unavailable(TranslationFailureReason.OFFLINE_WORD_NOT_FOUND),
+            repository.translate("Weltraum", "de", "ar"),
+        )
+        assertEquals(
+            TranslationResult.Unavailable(TranslationFailureReason.OFFLINE_WORD_NOT_FOUND),
+            repository.translate("مرحبا", "ar", "de"),
+        )
+    }
+
+    @Test
+    fun blankFallbackForNewLanguage_reportsNoOfflineDictionary() = runTest {
+        val repository = DefaultTranslationRepository(RecordingFallback(translated = "   "))
+
+        assertEquals(
+            TranslationResult.Unavailable(TranslationFailureReason.NO_OFFLINE_DICTIONARY),
+            repository.translate("bonjour", "fr", "ar"),
+        )
+    }
+
+    @Test
+    fun offlineModelNotDownloaded_degradesGracefullyForEveryPair() = runTest {
+        val failure = IllegalStateException("ML Kit model not downloaded yet (offline)")
+        val repository = DefaultTranslationRepository(RecordingFallback(failure = failure))
+
+        listOf(
+            Triple("bonjour", "fr", "ar"),
+            Triple("hola", "es", "ar"),
+            Triple("ciao", "it", "ar"),
+            Triple("merhaba", "tr", "ar"),
+            Triple("مرحبا", "ar", "fr"),
+            Triple("Weltraum", "de", "ar"),
+        ).forEach { (text, source, target) ->
+            assertEquals(
+                "expected graceful failure for $source -> $target",
+                TranslationResult.Unavailable(TranslationFailureReason.MODEL_UNAVAILABLE),
+                repository.translate(text, source, target),
+            )
+        }
+    }
+
+    @Test
+    fun fallbackOutputIsSanitizedBeforeDisplay() = runTest {
+        val fallback = RecordingFallback(translated = "  مرحبًا\u200B\nبالعالم\t ")
+        val repository = DefaultTranslationRepository(fallback)
+
+        val result = success(repository.translate("bonjour le monde", "fr", "ar"))
+
+        assertEquals(TranslationProvider.ML_KIT_ON_DEVICE, result.provider)
+        assertEquals("مرحبًا بالعالم", result.translatedText)
+    }
+
+    @Test
+    fun contextPackOutputIsSanitizedToo() = runTest {
+        val context = FakeContextProvider(
+            enrichment = ContextEnrichment(translatedText = "  مصعد\u200F\nكهربائي  "),
+        )
+        val repository = DefaultTranslationRepository(fallback = null, contextProvider = context)
+
+        val result = success(repository.translate("Aufzug", "de", "ar"))
+
+        assertEquals(TranslationProvider.CONTEXT_PACK, result.provider)
+        assertEquals("مصعد كهربائي", result.translatedText)
+    }
+
+    @Test
+    fun blankOrInvisibleFallbackOutput_isTreatedAsMissing() = runTest {
+        listOf("   ", "\n\t", "\u200B\u200E\uFEFF", "\u202A\u202C").forEach { invisible ->
+            val repository = DefaultTranslationRepository(RecordingFallback(translated = invisible))
+
+            assertEquals(
+                "invisible output '$invisible' must not be shown as a translation",
+                TranslationResult.Unavailable(TranslationFailureReason.OFFLINE_WORD_NOT_FOUND),
+                repository.translate("Weltraum", "de", "ar"),
+            )
+            assertEquals(
+                TranslationResult.Unavailable(TranslationFailureReason.NO_OFFLINE_DICTIONARY),
+                repository.translate("bonjour", "fr", "ar"),
+            )
+        }
     }
 
     @Test
@@ -291,5 +533,13 @@ class TranslationRepositoryTest {
         assertTrue(OfflineDictionary.translationsFor("en").size >= 100)
         assertTrue(OfflineDictionary.lookup("Hund", "fr") == null)
         assertTrue(OfflineDictionary.translationsFor("fr").isEmpty())
+
+        // Reversed lookups exist for German and English only.
+        assertEquals("Hund", OfflineDictionary.reverseEntry("كلب", "de")?.arabic)
+        assertEquals("Buch", OfflineDictionary.reverseEntry("  كتاب ", "de")?.arabic)
+        assertEquals("dog", OfflineDictionary.reverseEntry("كلب", "en")?.arabic)
+        assertNull(OfflineDictionary.reverseEntry("كلب", "fr"))
+        assertNull(OfflineDictionary.reverseEntry("", "de"))
+        assertNull(OfflineDictionary.reverseEntry("كلمة غير موجودة", "de"))
     }
 }

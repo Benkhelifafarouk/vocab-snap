@@ -197,7 +197,7 @@ fun VocabSnapRoot(
                         tts = tts,
                         onQueryChange = viewModel::onQueryChange,
                         onSourceLanguageChange = viewModel::onSourceLanguageChange,
-                        onSwapLanguages = viewModel::swapSourceLanguage,
+                        onSwapLanguages = viewModel::swapLanguages,
                         onTranslate = viewModel::translate,
                         onToggleStar = viewModel::toggleStar,
                         onPracticeWord = { wordId ->

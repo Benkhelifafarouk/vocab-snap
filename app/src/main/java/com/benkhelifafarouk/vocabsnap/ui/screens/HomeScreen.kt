@@ -22,6 +22,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
@@ -33,6 +34,8 @@ import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +45,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,6 +71,8 @@ import com.benkhelifafarouk.vocabsnap.ui.MainUiState
 import com.benkhelifafarouk.vocabsnap.ui.components.AppCard
 import com.benkhelifafarouk.vocabsnap.ui.components.DirectionalText
 import com.benkhelifafarouk.vocabsnap.ui.components.GradientButton
+import com.benkhelifafarouk.vocabsnap.ui.components.languageNameRes
+import com.benkhelifafarouk.vocabsnap.ui.components.languageNativeName
 import com.benkhelifafarouk.vocabsnap.ui.icons.VocabIcons
 import com.benkhelifafarouk.vocabsnap.ui.theme.Amber
 import com.benkhelifafarouk.vocabsnap.ui.theme.Mint
@@ -130,48 +139,41 @@ fun HomeScreen(
 
         AppCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                // Compact Google-Translate-style language bar: From [DE | EN] ⇄ To [العربية]
+                // Google-Translate-style language bar: From [source ▾] ⇄ To [target]
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = stringResource(R.string.source_language),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextSecondary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        text = stringResource(R.string.target_language),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextSecondary,
-                    )
-                }
-                Spacer(Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    SourceLanguageChip(
-                        label = stringResource(R.string.language_german),
-                        selected = translate.sourceLanguage == Languages.GERMAN,
-                        enabled = !translate.isLoading,
-                        onClick = { onSourceLanguageChange(Languages.GERMAN) },
-                        modifier = Modifier.weight(1f),
-                    )
-                    SourceLanguageChip(
-                        label = stringResource(R.string.language_english),
-                        selected = translate.sourceLanguage == Languages.ENGLISH,
-                        enabled = !translate.isLoading,
-                        onClick = { onSourceLanguageChange(Languages.ENGLISH) },
-                        modifier = Modifier.weight(1f),
-                    )
-                    SwapLanguagesButton(
-                        enabled = !translate.isLoading,
-                        onClick = onSwapLanguages,
-                    )
-                    TargetLanguagePill()
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.source_language),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = TextSecondary,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        SourceLanguageDropdown(
+                            selectedLanguage = translate.sourceLanguage,
+                            enabled = !translate.isLoading,
+                            onLanguageSelect = onSourceLanguageChange,
+                        )
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(
+                            text = stringResource(R.string.target_language),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = TextSecondary,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            TargetLanguagePill(language = translate.targetLanguage)
+                            Spacer(Modifier.width(6.dp))
+                            SwapLanguagesButton(
+                                enabled = !translate.isLoading,
+                                onClick = onSwapLanguages,
+                            )
+                        }
+                    }
                 }
                 Spacer(Modifier.height(12.dp))
                 OutlinedTextField(
@@ -239,7 +241,11 @@ fun HomeScreen(
         val error = translate.error
         if (error != null) {
             Spacer(Modifier.height(16.dp))
-            ErrorCard(reason = error)
+            ErrorCard(
+                reason = error,
+                sourceLanguage = translate.sourceLanguage,
+                targetLanguage = translate.targetLanguage,
+            )
         }
 
         val result = translate.result
@@ -328,33 +334,87 @@ private fun StatCard(
 }
 
 @Composable
-private fun SourceLanguageChip(
-    label: String,
-    selected: Boolean,
+private fun SourceLanguageDropdown(
+    selectedLanguage: String,
     enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+    onLanguageSelect: (String) -> Unit,
 ) {
-    Surface(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        shape = RoundedCornerShape(13.dp),
-        color = if (selected) MintContainer else SurfaceHigh,
-        contentColor = if (selected) Mint else TextSecondary,
-        border = BorderStroke(1.dp, if (selected) Mint.copy(alpha = 0.7f) else OutlineVariant),
-    ) {
-        Box(
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
-            contentAlignment = Alignment.Center,
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        Surface(
+            onClick = { expanded = true },
+            enabled = enabled,
+            shape = RoundedCornerShape(13.dp),
+            color = MintContainer,
+            contentColor = Mint,
+            border = BorderStroke(1.dp, Mint.copy(alpha = 0.7f)),
         ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 9.dp, bottom = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = Languages.shortCode(selectedLanguage),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Mint.copy(alpha = 0.75f),
+                    fontWeight = FontWeight.Bold,
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = languageNativeName(selectedLanguage),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Icon(
+                    imageVector = Icons.Rounded.ArrowDropDown,
+                    contentDescription = stringResource(R.string.source_select_cd),
+                    tint = Mint,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            Languages.sourceOptions.forEach { language ->
+                val selected = language == selectedLanguage
+                DropdownMenuItem(
+                    text = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = Languages.shortCode(language),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = TextSecondary,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.width(26.dp),
+                            )
+                            Text(
+                                text = languageNativeName(language),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextPrimary,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                            )
+                        }
+                    },
+                    onClick = {
+                        expanded = false
+                        onLanguageSelect(language)
+                    },
+                    trailingIcon = {
+                        if (selected) {
+                            Icon(
+                                imageVector = Icons.Rounded.Check,
+                                contentDescription = null,
+                                tint = Mint,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                    },
+                )
+            }
         }
     }
 }
@@ -387,7 +447,7 @@ private fun SwapLanguagesButton(
 }
 
 @Composable
-private fun TargetLanguagePill() {
+private fun TargetLanguagePill(language: String) {
     Surface(
         shape = RoundedCornerShape(13.dp),
         color = SurfaceHigh,
@@ -398,8 +458,8 @@ private fun TargetLanguagePill() {
             contentAlignment = Alignment.Center,
         ) {
             DirectionalText(
-                text = "العربية",
-                isRtl = true,
+                text = languageNativeName(language),
+                isRtl = language == Languages.ARABIC,
                 style = MaterialTheme.typography.labelLarge,
                 color = Mint,
                 maxLines = 1,
@@ -482,16 +542,23 @@ private fun QuizBanner(
 }
 
 @Composable
-private fun ErrorCard(reason: TranslationFailureReason) {
-    val message = stringResource(
-        when (reason) {
-            TranslationFailureReason.EMPTY_INPUT -> R.string.error_empty_input
-            TranslationFailureReason.UNSUPPORTED_LANGUAGE -> R.string.error_unsupported
-            TranslationFailureReason.OFFLINE_WORD_NOT_FOUND -> R.string.error_not_found_offline
-            TranslationFailureReason.MODEL_UNAVAILABLE -> R.string.error_model_unavailable
-            TranslationFailureReason.UNKNOWN -> R.string.error_unknown
-        },
-    )
+private fun ErrorCard(
+    reason: TranslationFailureReason,
+    sourceLanguage: String,
+    targetLanguage: String,
+) {
+    val message = when (reason) {
+        TranslationFailureReason.EMPTY_INPUT -> stringResource(R.string.error_empty_input)
+        TranslationFailureReason.UNSUPPORTED_LANGUAGE -> stringResource(R.string.error_unsupported)
+        TranslationFailureReason.NO_OFFLINE_DICTIONARY -> stringResource(
+            R.string.error_no_offline_dictionary,
+            stringResource(languageNameRes(sourceLanguage)),
+            stringResource(languageNameRes(targetLanguage)),
+        )
+        TranslationFailureReason.OFFLINE_WORD_NOT_FOUND -> stringResource(R.string.error_not_found_offline)
+        TranslationFailureReason.MODEL_UNAVAILABLE -> stringResource(R.string.error_model_unavailable)
+        TranslationFailureReason.UNKNOWN -> stringResource(R.string.error_unknown)
+    }
     AppCard(
         modifier = Modifier.fillMaxWidth(),
         containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.72f),

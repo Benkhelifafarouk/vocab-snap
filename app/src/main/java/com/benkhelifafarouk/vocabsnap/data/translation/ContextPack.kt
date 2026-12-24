@@ -166,14 +166,47 @@ class TextContextPackProvider(packs: List<ContextPack>) : ContextProvider {
         .groupBy({ it.first }, { it.second })
         .mapValues { (_, entries) -> entries.associateBy { TextNormalizer.lookupKey(it.source) } }
 
+    /** Reverse index for Arabic -> foreign lookups: target language -> (Arabic key -> reversed entry). */
+    private val reverseByLanguage: Map<String, Map<String, DictionaryEntry>> = packs
+        .filter { it.targetLanguage == Languages.ARABIC }
+        .flatMap { pack -> pack.entries.map { entry -> pack.sourceLanguage to entry } }
+        .groupBy({ it.first }, { it.second })
+        .mapValues { (_, entries) ->
+            val reverse = LinkedHashMap<String, DictionaryEntry>()
+            entries.forEach { entry ->
+                val key = TextNormalizer.lookupKey(entry.arabic)
+                if (key.isNotEmpty() && key !in reverse) {
+                    reverse[key] = DictionaryEntry(
+                        source = entry.arabic,
+                        arabic = entry.source,
+                        partOfSpeech = entry.partOfSpeech,
+                        noun = entry.noun,
+                        examples = entry.examples.map { ExampleSentence(source = it.arabic, arabic = it.source) },
+                        synonyms = entry.synonyms,
+                        alternatives = emptyList(),
+                        nuance = entry.nuance,
+                    )
+                }
+            }
+            reverse
+        }
+
     override suspend fun lookup(
         text: String,
         sourceLanguage: String,
         targetLanguage: String,
     ): ContextEnrichment? {
-        if (targetLanguage != Languages.ARABIC) return null
-        val entry = byLanguage[sourceLanguage]?.get(TextNormalizer.lookupKey(text)) ?: return null
-        return entry.toEnrichment()
+        val key = TextNormalizer.lookupKey(text)
+        if (key.isEmpty()) return null
+        if (targetLanguage == Languages.ARABIC) {
+            val entry = byLanguage[sourceLanguage]?.get(key) ?: return null
+            return entry.toEnrichment()
+        }
+        if (sourceLanguage == Languages.ARABIC) {
+            val entry = reverseByLanguage[targetLanguage]?.get(key) ?: return null
+            return entry.toEnrichment()
+        }
+        return null
     }
 
     fun size(sourceLanguage: String): Int = byLanguage[sourceLanguage]?.size ?: 0
