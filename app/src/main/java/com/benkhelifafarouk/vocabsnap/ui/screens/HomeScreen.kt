@@ -22,19 +22,17 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -57,32 +55,26 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.benkhelifafarouk.vocabsnap.R
 import com.benkhelifafarouk.vocabsnap.data.translation.TranslationFailureReason
-import com.benkhelifafarouk.vocabsnap.data.translation.TranslationProvider
 import com.benkhelifafarouk.vocabsnap.domain.HistoryStats
 import com.benkhelifafarouk.vocabsnap.domain.Languages
 import com.benkhelifafarouk.vocabsnap.domain.TextNormalizer
 import com.benkhelifafarouk.vocabsnap.ui.MainUiState
-import com.benkhelifafarouk.vocabsnap.ui.TranslateResultUi
 import com.benkhelifafarouk.vocabsnap.ui.components.AppCard
 import com.benkhelifafarouk.vocabsnap.ui.components.DirectionalText
 import com.benkhelifafarouk.vocabsnap.ui.components.GradientButton
+import com.benkhelifafarouk.vocabsnap.ui.icons.VocabIcons
 import com.benkhelifafarouk.vocabsnap.ui.theme.Amber
-import com.benkhelifafarouk.vocabsnap.ui.theme.Coral
-import com.benkhelifafarouk.vocabsnap.ui.theme.Lavender
 import com.benkhelifafarouk.vocabsnap.ui.theme.Mint
 import com.benkhelifafarouk.vocabsnap.ui.theme.MintContainer
 import com.benkhelifafarouk.vocabsnap.ui.theme.OutlineVariant
 import com.benkhelifafarouk.vocabsnap.ui.theme.Sky
 import com.benkhelifafarouk.vocabsnap.ui.theme.SurfaceHigh
 import com.benkhelifafarouk.vocabsnap.ui.theme.SurfaceLow
-import com.benkhelifafarouk.vocabsnap.ui.theme.SurfaceMid
 import com.benkhelifafarouk.vocabsnap.ui.theme.TextPrimary
 import com.benkhelifafarouk.vocabsnap.ui.theme.TextSecondary
 import com.benkhelifafarouk.vocabsnap.ui.tts.TtsController
-import com.benkhelifafarouk.vocabsnap.ui.tts.TtsStatus
 
 @Composable
 fun HomeScreen(
@@ -90,7 +82,10 @@ fun HomeScreen(
     tts: TtsController,
     onQueryChange: (String) -> Unit,
     onSourceLanguageChange: (String) -> Unit,
+    onSwapLanguages: () -> Unit,
     onTranslate: () -> Unit,
+    onToggleStar: (Long) -> Unit,
+    onPracticeWord: (Long) -> Unit,
     onStartQuiz: () -> Unit,
     onDismissQuizPrompt: () -> Unit,
     modifier: Modifier = Modifier,
@@ -107,22 +102,22 @@ fun HomeScreen(
             .imePadding()
             .padding(horizontal = 20.dp),
     ) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.home_hero_title),
-            style = MaterialTheme.typography.headlineLarge,
+            style = MaterialTheme.typography.headlineMedium,
             color = TextPrimary,
         )
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         Text(
             text = stringResource(R.string.home_hero_subtitle),
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary,
         )
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(14.dp))
 
         StatsRow(stats = state.stats)
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(14.dp))
 
         if (unquizzed >= state.settings.quizThreshold) {
             QuizBanner(
@@ -130,20 +125,33 @@ fun HomeScreen(
                 reviewBacklog = reviewBacklog,
                 onStartQuiz = onStartQuiz,
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(14.dp))
         }
 
         AppCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = stringResource(R.string.source_language),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = TextSecondary,
-                )
-                Spacer(Modifier.height(8.dp))
+                // Compact Google-Translate-style language bar: From [DE | EN] ⇄ To [العربية]
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.source_language),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextSecondary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = stringResource(R.string.target_language),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextSecondary,
+                    )
+                }
+                Spacer(Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     SourceLanguageChip(
                         label = stringResource(R.string.language_german),
@@ -159,43 +167,13 @@ fun HomeScreen(
                         onClick = { onSourceLanguageChange(Languages.ENGLISH) },
                         modifier = Modifier.weight(1f),
                     )
+                    SwapLanguagesButton(
+                        enabled = !translate.isLoading,
+                        onClick = onSwapLanguages,
+                    )
+                    TargetLanguagePill()
                 }
                 Spacer(Modifier.height(12.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.target_language),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = TextSecondary,
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = SurfaceHigh,
-                        border = BorderStroke(1.dp, OutlineVariant),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            DirectionalText(
-                                text = "العربية",
-                                isRtl = true,
-                                style = MaterialTheme.typography.labelLarge,
-                                color = Mint,
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.language_short_ar),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = TextSecondary,
-                            )
-                        }
-                    }
-                }
-                Spacer(Modifier.height(14.dp))
                 OutlinedTextField(
                     value = translate.query,
                     onValueChange = onQueryChange,
@@ -267,7 +245,13 @@ fun HomeScreen(
         val result = translate.result
         if (result != null) {
             Spacer(Modifier.height(16.dp))
-            TranslationResultCard(result = result, tts = tts)
+            TranslationResultCard(
+                result = result,
+                savedWord = state.words.firstOrNull { it.id == result.savedWordId },
+                tts = tts,
+                onToggleStar = onToggleStar,
+                onPractice = onPracticeWord,
+            )
         }
 
         Spacer(Modifier.height(18.dp))
@@ -322,7 +306,7 @@ private fun StatCard(
 ) {
     AppCard(
         modifier = modifier,
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 12.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp),
     ) {
         Column {
             Text(
@@ -355,21 +339,70 @@ private fun SourceLanguageChip(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(13.dp),
         color = if (selected) MintContainer else SurfaceHigh,
         contentColor = if (selected) Mint else TextSecondary,
         border = BorderStroke(1.dp, if (selected) Mint.copy(alpha = 0.7f) else OutlineVariant),
     ) {
         Box(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 11.dp),
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SwapLanguagesButton(
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        shape = CircleShape,
+        color = SurfaceHigh,
+        contentColor = if (enabled) Mint else TextSecondary,
+        border = BorderStroke(1.dp, OutlineVariant),
+    ) {
+        Box(
+            modifier = Modifier.size(40.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = VocabIcons.SwapHoriz,
+                contentDescription = stringResource(R.string.swap_languages_cd),
+                tint = if (enabled) Mint else TextSecondary,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TargetLanguagePill() {
+    Surface(
+        shape = RoundedCornerShape(13.dp),
+        color = SurfaceHigh,
+        border = BorderStroke(1.dp, OutlineVariant),
+    ) {
+        Box(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            DirectionalText(
+                text = "العربية",
+                isRtl = true,
+                style = MaterialTheme.typography.labelLarge,
+                color = Mint,
+                maxLines = 1,
             )
         }
     }
@@ -475,160 +508,6 @@ private fun ErrorCard(reason: TranslationFailureReason) {
                 text = message,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onErrorContainer,
-            )
-        }
-    }
-}
-
-@Composable
-private fun TranslationResultCard(
-    result: TranslateResultUi,
-    tts: TtsController,
-) {
-    val providerColor = if (result.provider == TranslationProvider.OFFLINE_DICTIONARY) Mint else Lavender
-    val providerLabel = stringResource(
-        if (result.provider == TranslationProvider.OFFLINE_DICTIONARY) {
-            R.string.provider_offline
-        } else {
-            R.string.provider_mlkit
-        },
-    )
-    AppCard(
-        modifier = Modifier.fillMaxWidth(),
-        containerColor = SurfaceMid,
-    ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.result_title).uppercase(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Mint,
-                    letterSpacing = 1.2.sp,
-                    modifier = Modifier.weight(1f),
-                )
-                Surface(
-                    color = providerColor.copy(alpha = 0.14f),
-                    contentColor = providerColor,
-                    shape = RoundedCornerShape(50),
-                ) {
-                    Text(
-                        text = providerLabel,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-                        maxLines = 1,
-                    )
-                }
-            }
-            Spacer(Modifier.height(14.dp))
-            DirectionalText(
-                text = result.word,
-                isRtl = false,
-                modifier = Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.headlineMedium,
-                color = TextPrimary,
-                textAlign = TextAlign.Start,
-            )
-            Spacer(Modifier.height(6.dp))
-            DirectionalText(
-                text = result.translationArabic,
-                isRtl = true,
-                modifier = Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.displayMedium,
-                color = Mint,
-                textAlign = TextAlign.Start,
-            )
-            Spacer(Modifier.height(16.dp))
-            HorizontalDivider(color = OutlineVariant)
-            Spacer(Modifier.height(14.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                PronunciationButton(
-                    label = stringResource(R.string.replay),
-                    icon = Icons.Rounded.Refresh,
-                    onClick = { tts.speak(result.word, result.sourceLanguage, slow = false) },
-                    modifier = Modifier.weight(1f),
-                )
-                PronunciationButton(
-                    label = stringResource(R.string.slow_pronunciation),
-                    icon = Icons.Rounded.PlayArrow,
-                    onClick = { tts.speak(result.word, result.sourceLanguage, slow = true) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
-                    contentDescription = null,
-                    tint = Mint,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = if (result.isNew) {
-                        stringResource(R.string.result_saved_new)
-                    } else {
-                        stringResource(R.string.result_saved_again, result.searchCount)
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextSecondary,
-                )
-            }
-            if (tts.status is TtsStatus.Unavailable) {
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.Top) {
-                    Icon(
-                        imageVector = Icons.Rounded.Warning,
-                        contentDescription = null,
-                        tint = Coral,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.tts_unavailable),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Coral,
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PronunciationButton(
-    label: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        onClick = onClick,
-        modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
-        color = SurfaceHigh,
-        contentColor = TextPrimary,
-        border = BorderStroke(1.dp, OutlineVariant),
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            Icon(imageVector = icon, contentDescription = null, tint = Mint, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
     }

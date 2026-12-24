@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VocabSnap</string>
+    <string name="app_name">LexiPulse</string>
     <string name="tagline">Übersetzen. Hören. Behalten.</string>
 
     <!-- Navigation und allgemeine Aktionen -->
@@ -58,7 +58,7 @@
     <string name="quiz_dialog_body_one">Du hast 1 neues Wort gesammelt. Lerne es, prüfe seine Bedeutung und schreibe es – Fehler kommen zurück, bis du es beherrschst.</string>
     <string name="quiz_dialog_start">Jetzt Quiz starten</string>
     <string name="quiz_dialog_later">Nicht jetzt</string>
-    <string name="how_it_works_title">So funktioniert VocabSnap</string>
+    <string name="how_it_works_title">So funktioniert LexiPulse</string>
     <string name="how_it_works_body">Suche ein Wort, um es automatisch zu speichern. Ab %1$d neuen Wörtern erscheint die Quiz-Einladung. Jedes Quiz trainiert Aussprache, Bedeutung und Schreibweise.</string>
     <string name="tip_title">Tipp</string>
     <string name="tip_body">Tippe auf OK – das Wort wird gesprochen, übersetzt und gespeichert. Bei Wörtern im Offline-Wörterbuch funktioniert das sogar ohne Internet.</string>
@@ -112,7 +112,7 @@
 
     <!-- Einstellungen -->
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_subtitle">Passe VocabSnap an deine Lernweise an.</string>
+    <string name="settings_subtitle">Passe LexiPulse an deine Lernweise an.</string>
     <string name="settings_language_title">App-Sprache</string>
     <string name="settings_language_desc">Wähle die Sprache für Schaltflächen, Beschriftungen und Layout. Arabisch stellt die ganze App auf Rechts-nach-links um.</string>
     <string name="settings_quiz_title">Quiz-Auslöser</string>
@@ -121,7 +121,7 @@
     <string name="settings_quiz_note">Eine Änderung setzt die Quiz-Einladung für den aktuellen Stapel zurück.</string>
     <string name="settings_audio_title">Aussprache</string>
     <string name="settings_audio_desc">Jede Übersetzung wird automatisch in normalem Tempo abgespielt. „Nochmal“ ist 1,0×, „Langsam“ ist 0,7× – mit der Text-to-Speech-Stimme deines Geräts für Deutsch oder Englisch.</string>
-    <string name="settings_about_body">VocabSnap ist ein Offline-first-Übersetzer und Vokabeltrainer. Häufige Wörter werden sofort aus dem mitgelieferten Wörterbuch übersetzt; andere Wörter nutzt ML Kit auf dem Gerät, sobald das Sprachpaket verfügbar ist.</string>
+    <string name="settings_about_body">LexiPulse ist ein Offline-first-Übersetzer und Vokabeltrainer. Jedes Ergebnis zeigt seine Quelle: das mitgelieferte Offline-Wörterbuch, ein Kontextpaket mit Beispielen oder die ML-Kit-Übersetzung auf dem Gerät, sobald das Sprachpaket verfügbar ist.</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_license">Open Source unter der MIT-Lizenz</string>
     <string name="settings_offline_title">Funktioniert offline</string>
@@ -179,4 +179,41 @@
     <string name="quiz_tts_hint">Audio wird automatisch abgespielt. Nutze „Nochmal“ oder „Langsam“, wenn du noch einmal hören möchtest.</string>
     <string name="quiz_requeue_note">Verpasste Wörter kommen am Ende dieser Runde zurück und bleiben priorisiert, bis du sie zweimal hintereinander richtig hast.</string>
     <string name="quiz_loading">Dein Quiz wird vorbereitet…</string>
+
+    <!-- LexiPulse v0.2.0: rich result card, sources & practice -->
+    <string name="pos_noun">Substantiv</string>
+    <string name="pos_verb">Verb</string>
+    <string name="pos_adjective">Adjektiv</string>
+    <string name="pos_adverb">Adverb</string>
+    <string name="pos_phrase">Redewendung</string>
+    <string name="pos_pronoun">Pronomen</string>
+    <string name="pos_preposition">Präposition</string>
+    <string name="pos_conjunction">Konjunktion</string>
+    <string name="pos_interjection">Ausruf</string>
+    <string name="pos_other">Wort</string>
+    <string name="result_article_label">Artikel</string>
+    <string name="result_plural_label">Plural</string>
+    <string name="result_no_plural">kein Plural</string>
+    <string name="result_also_means">Bedeutet auch</string>
+    <string name="result_synonyms">Synonyme</string>
+    <string name="result_nuance">Feinheit</string>
+    <string name="result_context_title">Kontext &amp; Beispiele</string>
+    <string name="result_no_examples">Für dieses Wort gibt es noch keine Beispiele.</string>
+    <string name="result_action_copy">Kopieren</string>
+    <string name="result_action_copied">Kopiert</string>
+    <string name="result_action_share">Teilen</string>
+    <string name="result_action_save">Merken</string>
+    <string name="result_action_saved">Gemerkt</string>
+    <string name="practice_from_history">Aus dem Verlauf üben</string>
+    <string name="practice_from_history_hint">Springe direkt in eine 3-Schritt-Wiederholung dieses Wortes.</string>
+    <string name="provider_context_pack">Kontextpaket</string>
+    <string name="provider_offline_desc">Mitgeliefertes Offline-Wörterbuch · funktioniert ohne Internet</string>
+    <string name="provider_context_pack_desc">Mitgeliefertes Kontextpaket · mit Beispielen und Feinheiten</string>
+    <string name="provider_mlkit_desc">ML Kit auf dem Gerät · nur Übersetzung, kein Kontext</string>
+    <string name="swap_languages_cd">Deutsch und Englisch tauschen</string>
+    <string name="settings_sources_title">Übersetzungsquellen</string>
+    <string name="settings_sources_offline_desc">Häufige Wörter und Wendungen mit Grammatikhinweisen und Beispielen.</string>
+    <string name="settings_sources_context_desc">Zusätzliche Themenwörter mit Beispielsätzen und Feinheiten.</string>
+    <string name="settings_sources_mlkit_desc">Jedes andere Wort, auf dem Gerät übersetzt (Sprachpaket wird einmal geladen).</string>
+    <string name="settings_sources_remote_off">Remote-Kontextanbieter: nicht konfiguriert. LexiPulse nutzt Gerätequellen als Fallback und sendet deine Wörter nirgendwohin.</string>
 </resources>

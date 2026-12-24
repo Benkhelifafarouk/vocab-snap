@@ -1,0 +1,309 @@
+# LexiPulse context pack — English study & work vocabulary
+# Format: one "key: value" per line; an "entry:" line starts a new entry.
+pack: en-study
+language: en
+target: ar
+
+entry: elevator
+translation: مصعد
+pos: noun
+plural: elevators
+example: The elevator is out of order. | المصعد معطل.
+example: We take the elevator to the fifth floor. | نأخذ المصعد إلى الطابق الخامس.
+synonym: lift
+alt: مصعد كهربائي
+
+entry: application
+translation: طلب توظيف
+pos: noun
+plural: applications
+example: I sent my application yesterday. | أرسلت طلب التوظيف أمس.
+alt: طلب
+nuance: application = job or school application; the verb is to apply.
+
+entry: meeting
+translation: اجتماع
+pos: noun
+plural: meetings
+example: The meeting starts at ten. | الاجتماع يبدأ في العاشرة.
+alt: اجتماع عمل
+
+entry: colleague
+translation: زميل
+pos: noun
+plural: colleagues
+example: My colleague always helps me. | زميلي يساعدني دائمًا.
+alt: زميل عمل
+
+entry: experience
+translation: خبرة
+pos: noun
+plural: experiences
+example: She has a lot of teaching experience. | لديها خبرة كبيرة في التدريس.
+alt: تجربة
+
+entry: future
+translation: مستقبل
+pos: noun
+plural: -
+example: In the future I want to be a doctor. | في المستقبل أريد أن أصبح طبيبًا.
+nuance: Usually used as “the future”, singular.
+
+entry: past
+translation: ماضٍ
+pos: noun
+plural: -
+example: He often talks about the past. | هو يتحدث غالبًا عن الماضي.
+nuance: Usually used as “the past”, singular.
+
+entry: password
+translation: كلمة المرور
+pos: noun
+plural: passwords
+example: I forgot my password. | نسيت كلمة المرور.
+alt: كلمة السر
+
+entry: border
+translation: حدود
+pos: noun
+plural: borders
+example: We are crossing the border. | نعبر الحدود.
+alt: حدّ
+
+entry: luggage
+translation: أمتعة
+pos: noun
+plural: -
+example: My luggage didn’t arrive. | لم تصل أمتعتي.
+nuance: Uncountable – no plural.
+
+entry: patience
+translation: صبر
+pos: noun
+plural: -
+example: Learning takes patience. | التعلّم يحتاج صبرًا.
+nuance: Uncountable – no plural.
+
+entry: success
+translation: نجاح
+pos: noun
+plural: successes
+example: Success doesn’t come overnight. | النجاح لا يأتي بين ليلة وضحاها.
+alt: إنجاز
+
+entry: freedom
+translation: حرية
+pos: noun
+plural: freedoms
+example: Freedom is a great value. | الحرية قيمة عظيمة.
+
+entry: friendship
+translation: صداقة
+pos: noun
+plural: friendships
+example: Our friendship is old. | صداقتنا قديمة.
+
+entry: trust
+translation: ثقة
+pos: noun
+plural: -
+example: Trust has to be earned. | الثقة يجب أن تُكتسب.
+nuance: Uncountable – no plural; also the verb to trust.
+
+entry: hope
+translation: أمل
+pos: noun
+plural: hopes
+example: I haven’t lost hope. | لم أفقد الأمل.
+
+entry: fear
+translation: خوف
+pos: noun
+plural: fears
+example: He has a fear of dogs. | هو يخاف من الكلاب.
+
+entry: doubt
+translation: شك
+pos: noun
+plural: doubts
+example: No doubt, that’s true. | لا شك أن هذا صحيح.
+
+entry: curiosity
+translation: فضول
+pos: noun
+plural: -
+example: Curiosity helps you learn. | الفضول يساعد على التعلّم.
+nuance: Uncountable – no plural.
+
+entry: dream
+translation: حلم
+pos: noun
+plural: dreams
+example: My dream is a trip around the world. | حلمي هو السفر حول العالم.
+
+entry: memory
+translation: ذكرى
+pos: noun
+plural: memories
+example: This memory stays forever. | هذه الذكرى تبقى إلى الأبد.
+alt: ذكريات
+
+entry: building
+translation: مبنى
+pos: noun
+plural: buildings
+example: The building is very old. | المبنى قديم جدًا.
+alt: عمارة
+
+entry: presentation
+translation: عرض تقديمي
+pos: noun
+plural: presentations
+example: The presentation was interesting. | كان العرض التقديمي شيقًا.
+alt: محاضرة
+
+entry: exam
+translation: امتحان
+pos: noun
+plural: exams
+example: The exam is on Friday. | الامتحان يوم الجمعة.
+alt: اختبار
+
+entry: grade
+translation: درجة
+pos: noun
+plural: grades
+example: I got a good grade. | حصلت على درجة جيدة.
+alt: علامة
+
+entry: certificate
+translation: شهادة
+pos: noun
+plural: certificates
+example: I get my certificate tomorrow. | أستلم شهادتي غدًا.
+alt: شهادة دراسية
+
+entry: exercise
+translation: تمرين
+pos: noun
+plural: exercises
+example: This exercise is easy. | هذا التمرين سهل.
+alt: تدريب
+
+entry: mistake
+translation: خطأ
+pos: noun
+plural: mistakes
+example: Everyone makes a mistake sometimes. | الجميع يخطئ أحيانًا.
+alt: غلط
+
+entry: solution
+translation: حل
+pos: noun
+plural: solutions
+example: I found the solution. | وجدت الحل.
+
+entry: example
+translation: مثال
+pos: noun
+plural: examples
+example: Give me an example. | أعطني مثالًا.
+nuance: for example = على سبيل المثال.
+
+entry: meaning
+translation: معنى
+pos: noun
+plural: meanings
+example: What is the meaning of this word? | ما معنى هذه الكلمة؟
+
+entry: pronunciation
+translation: نطق
+pos: noun
+plural: pronunciations
+example: Your pronunciation is very good. | نطقك جيد جدًا.
+nuance: Usually singular; from the verb to pronounce.
+
+entry: repetition
+translation: تكرار
+pos: noun
+plural: repetitions
+example: Repetition is the key to learning. | التكرار مفتاح التعلّم.
+
+entry: conversation
+translation: محادثة
+pos: noun
+plural: conversations
+example: We had a good conversation. | أجرينا محادثة جيدة.
+alt: حديث
+
+entry: opinion
+translation: رأي
+pos: noun
+plural: opinions
+example: In my opinion, that’s right. | في رأيي هذا صحيح.
+
+entry: suggestion
+translation: اقتراح
+pos: noun
+plural: suggestions
+example: That’s a good suggestion. | هذا اقتراح جيد.
+
+entry: decision
+translation: قرار
+pos: noun
+plural: decisions
+example: That was a hard decision. | كان قرارًا صعبًا.
+
+entry: possibility
+translation: إمكانية
+pos: noun
+plural: possibilities
+example: There are many possibilities. | هناك إمكانيات كثيرة.
+alt: فرصة
+
+entry: truth
+translation: حقيقة
+pos: noun
+plural: truths
+example: Tell me the truth. | قل لي الحقيقة.
+alt: صدق
+
+entry: lie
+translation: كذبة
+pos: noun
+plural: lies
+example: That was a lie. | كانت تلك كذبة.
+
+entry: luck
+translation: حظ
+pos: noun
+plural: -
+example: I had a lot of luck. | كان حظي كبيرًا.
+nuance: Uncountable – no plural; good luck! = حظًا سعيدًا!
+
+entry: peace
+translation: سلام
+pos: noun
+plural: -
+example: We wish for peace. | نتمنى السلام.
+nuance: Uncountable – no plural.
+
+entry: calm
+translation: هدوء
+pos: noun
+plural: -
+example: I need some calm. | أحتاج إلى الهدوء.
+nuance: Uncountable – no plural; as an adjective calm = هادئ.
+
+entry: strength
+translation: قوة
+pos: noun
+plural: strengths
+example: I have no strength left. | لم تعد لديّ قوة.
+
+entry: task
+translation: مهمة
+pos: noun
+plural: tasks
+example: The task is difficult. | المهمة صعبة.
+alt: واجب

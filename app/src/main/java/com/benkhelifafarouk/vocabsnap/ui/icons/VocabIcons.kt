@@ -25,6 +25,22 @@ object VocabIcons {
         )
     }
 
+    /** Copy-to-clipboard glyph (not part of material-icons-core). */
+    val Copy: ImageVector by lazy {
+        vectorFromPath(
+            name = "Copy",
+            pathData = "M16,1H4c-1.1,0 -2,0.9 -2,2v14h2V3h12V1zM19,5H8c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h11c1.1,0 2,-0.9 2,-2V7c0,-1.1 -0.9,-2 -2,-2zM19,21H8V7h11v14z",
+        )
+    }
+
+    /** Swap-arrows glyph used for the quick German/English toggle. */
+    val SwapHoriz: ImageVector by lazy {
+        vectorFromPath(
+            name = "SwapHoriz",
+            pathData = "M6.99,11L3,15l3.99,4v-3H14v-2H6.99v-3zM21,9l-3.99,-4v3H10v2h7.01v3L21,9z",
+        )
+    }
+
     private fun vectorFromPath(name: String, pathData: String): ImageVector =
         ImageVector.Builder(
             name = name,

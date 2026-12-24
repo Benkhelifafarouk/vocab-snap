@@ -73,6 +73,8 @@ class QuizViewModel(
     private val vocabRepository: VocabRepository,
     private val settingsRepository: SettingsRepository,
     private val filter: QuizFilter,
+    /** When set, the session practices exactly this saved word ("Practice from History"). */
+    private val wordId: Long? = null,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(QuizUiState(filter = filter))
@@ -96,7 +98,11 @@ class QuizViewModel(
                 emptyList()
             }
             allWords = words
-            val selected = QuizQueueBuilder.build(words, filter)
+            val selected = if (wordId != null) {
+                QuizQueueBuilder.buildSingle(words, wordId)
+            } else {
+                QuizQueueBuilder.build(words, filter)
+            }
             if (selected.isEmpty()) {
                 _uiState.update {
                     it.copy(
@@ -313,12 +319,14 @@ class QuizViewModel(
             vocabRepository: VocabRepository,
             settingsRepository: SettingsRepository,
             filter: QuizFilter,
+            wordId: Long? = null,
         ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 QuizViewModel(
                     vocabRepository = vocabRepository,
                     settingsRepository = settingsRepository,
                     filter = filter,
+                    wordId = wordId,
                 )
             }
         }

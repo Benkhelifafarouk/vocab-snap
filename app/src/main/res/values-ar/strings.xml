@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VocabSnap</string>
+    <string name="app_name">LexiPulse</string>
     <string name="tagline">ترجم. استمع. احفظ.</string>
 
     <!-- التنقل والإجراءات العامة -->
@@ -58,7 +58,7 @@
     <string name="quiz_dialog_body_one">جمعت كلمة جديدة واحدة. تعلّمها، اختبر معناها، ثم اكتبها — والأخطاء تعود حتى تتقنها.</string>
     <string name="quiz_dialog_start">ابدأ الاختبار الآن</string>
     <string name="quiz_dialog_later">ليس الآن</string>
-    <string name="how_it_works_title">كيف يعمل VocabSnap</string>
+    <string name="how_it_works_title">كيف يعمل LexiPulse</string>
     <string name="how_it_works_body">ابحث عن كلمة لِتُحفظ تلقائيًا. بعد %1$d كلمات جديدة تظهر دعوة الاختبار. كل اختبار يعلّمك النطق والمعنى والكتابة.</string>
     <string name="tip_title">نصيحة</string>
     <string name="tip_body">اضغط حسنًا لتنطق الكلمة وتُترجم وتُحفظ — حتى دون إنترنت إذا كانت ضمن القاموس المحلي.</string>
@@ -112,7 +112,7 @@
 
     <!-- الإعدادات -->
     <string name="settings_title">الإعدادات</string>
-    <string name="settings_subtitle">اجعل VocabSnap يناسب طريقة تعلّمك.</string>
+    <string name="settings_subtitle">اجعل LexiPulse يناسب طريقة تعلّمك.</string>
     <string name="settings_language_title">لغة التطبيق</string>
     <string name="settings_language_desc">اختر لغة الأزرار والتسميات والتخطيط. العربية تجعل التطبيق كله من اليمين إلى اليسار.</string>
     <string name="settings_quiz_title">تفعيل الاختبار</string>
@@ -121,7 +121,7 @@
     <string name="settings_quiz_note">تغيير هذا الخيار يعيد ضبط دعوة الاختبار للدفعة الحالية.</string>
     <string name="settings_audio_title">النطق</string>
     <string name="settings_audio_desc">تُنطق كل ترجمة تلقائيًا بالسرعة العادية. إعادة = 1.0×، وبطيء = 0.7× باستخدام صوت تحويل النص إلى كلام على جهازك للألمانية أو الإنجليزية.</string>
-    <string name="settings_about_body">VocabSnap مترجم ومدرّب مفردات يعمل دون اتصال أولًا. تُترجم الكلمات الشائعة فورًا من القاموس المضمّن، وتُستخدم ترجمة ML Kit على الجهاز للكلمات الأخرى عندما تتوفر حزمة اللغة.</string>
+    <string name="settings_about_body">LexiPulse مترجم ومدرّب مفردات يعمل دون اتصال أولًا. تُظهر كل نتيجة مصدرها: القاموس المضمّن دون اتصال، أو حزمة سياق مضمّنة مع أمثلة، أو ترجمة ML Kit على الجهاز عند توفر حزمة اللغة.</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="settings_license">مفتوح المصدر بموجب رخصة MIT</string>
     <string name="settings_offline_title">يعمل دون اتصال</string>
@@ -179,4 +179,41 @@
     <string name="quiz_tts_hint">يُشغّل الصوت تلقائيًا. استخدم إعادة أو بطيء إذا أردت الاستماع مرة أخرى.</string>
     <string name="quiz_requeue_note">تعود الكلمات التي أخطأت فيها في نهاية الجلسة وتبقى ذات أولوية حتى تجيب عنها بشكل صحيح مرتين متتاليتين.</string>
     <string name="quiz_loading">جارٍ تجهيز اختبارك…</string>
+
+    <!-- LexiPulse v0.2.0: rich result card, sources & practice -->
+    <string name="pos_noun">اسم</string>
+    <string name="pos_verb">فعل</string>
+    <string name="pos_adjective">صفة</string>
+    <string name="pos_adverb">ظرف</string>
+    <string name="pos_phrase">عبارة</string>
+    <string name="pos_pronoun">ضمير</string>
+    <string name="pos_preposition">حرف جر</string>
+    <string name="pos_conjunction">حرف عطف</string>
+    <string name="pos_interjection">صيغة تعجب</string>
+    <string name="pos_other">كلمة</string>
+    <string name="result_article_label">أداة التعريف</string>
+    <string name="result_plural_label">الجمع</string>
+    <string name="result_no_plural">بلا جمع</string>
+    <string name="result_also_means">تعني أيضًا</string>
+    <string name="result_synonyms">مرادفات</string>
+    <string name="result_nuance">فرق دلالي</string>
+    <string name="result_context_title">السياق وأمثلة</string>
+    <string name="result_no_examples">لا توجد أمثلة لهذه الكلمة بعد.</string>
+    <string name="result_action_copy">نسخ</string>
+    <string name="result_action_copied">تم النسخ</string>
+    <string name="result_action_share">مشاركة</string>
+    <string name="result_action_save">حفظ</string>
+    <string name="result_action_saved">محفوظة</string>
+    <string name="practice_from_history">تدرّب من السجل</string>
+    <string name="practice_from_history_hint">انتقل مباشرة إلى مراجعة من ثلاث خطوات لهذه الكلمة.</string>
+    <string name="provider_context_pack">حزمة سياق</string>
+    <string name="provider_offline_desc">قاموس مضمّن يعمل دون اتصال</string>
+    <string name="provider_context_pack_desc">حزمة سياق مضمّنة · تتضمن أمثلة وفروقًا دلالية</string>
+    <string name="provider_mlkit_desc">ML Kit على الجهاز · ترجمة فقط دون سياق</string>
+    <string name="swap_languages_cd">تبديل الألمانية والإنجليزية</string>
+    <string name="settings_sources_title">مصادر الترجمة</string>
+    <string name="settings_sources_offline_desc">كلمات وعبارات شائعة مع إشارات نحوية وأمثلة.</string>
+    <string name="settings_sources_context_desc">كلمات موضوعية إضافية مع جمل أمثلة وملاحظات دلالية.</string>
+    <string name="settings_sources_mlkit_desc">أي كلمة أخرى تُترجم على الجهاز (تُنزَّل حزمة اللغة مرة واحدة).</string>
+    <string name="settings_sources_remote_off">مزوّد السياق البعيد: غير مُهيأ. يعتمد LexiPulse على المصادر المحلية ولا يرسل كلماتك إلى أي مكان.</string>
 </resources>

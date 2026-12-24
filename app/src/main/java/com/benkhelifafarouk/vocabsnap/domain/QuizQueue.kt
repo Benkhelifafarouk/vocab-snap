@@ -20,6 +20,10 @@ enum class QuizFilter(val route: String) {
  * away from mastery, then brand-new words. Mastered words come last (All history only).
  */
 object QuizQueueBuilder {
+    /** Single-word practice launched from the translation result card. */
+    fun buildSingle(words: List<VocabWordEntity>, wordId: Long): List<VocabWordEntity> =
+        words.filter { it.id == wordId }
+
     fun build(words: List<VocabWordEntity>, filter: QuizFilter): List<VocabWordEntity> = when (filter) {
         QuizFilter.SMART -> words
             .filter { !MasteryPolicy.isMastered(it) }

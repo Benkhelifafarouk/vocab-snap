@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VocabSnap</string>
+    <string name="app_name">LexiPulse</string>
     <string name="tagline">Translate. Hear it. Own it.</string>
 
     <!-- Navigation and common actions -->
@@ -58,7 +58,7 @@
     <string name="quiz_dialog_body_one">You’ve collected 1 new word. Learn it, test its meaning, then spell it — mistakes come back until you master it.</string>
     <string name="quiz_dialog_start">Start quiz now</string>
     <string name="quiz_dialog_later">Not now</string>
-    <string name="how_it_works_title">How VocabSnap works</string>
+    <string name="how_it_works_title">How LexiPulse works</string>
     <string name="how_it_works_body">Search a word to save it automatically. After %1$d new words, the quiz prompt appears. Every quiz teaches pronunciation, meaning, and spelling.</string>
     <string name="tip_title">Tip</string>
     <string name="tip_body">Tap OK and the word is spoken, translated, and saved — even without internet for words in the offline dictionary.</string>
@@ -112,7 +112,7 @@
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
-    <string name="settings_subtitle">Make VocabSnap fit the way you learn.</string>
+    <string name="settings_subtitle">Make LexiPulse fit the way you learn.</string>
     <string name="settings_language_title">App language</string>
     <string name="settings_language_desc">Choose the language for buttons, labels, and layout. Arabic switches the whole app to right-to-left.</string>
     <string name="settings_quiz_title">Quiz trigger</string>
@@ -121,7 +121,7 @@
     <string name="settings_quiz_note">Changing this resets the quiz prompt for the current batch.</string>
     <string name="settings_audio_title">Pronunciation</string>
     <string name="settings_audio_desc">Every translation plays automatically at normal speed. Replay is 1.0×; Slow is 0.7× using your device’s Text-to-Speech voice for German or English.</string>
-    <string name="settings_about_body">VocabSnap is an offline-first translator and vocabulary trainer. Common words translate instantly from the bundled dictionary; other words use ML Kit on-device translation when the language pack is available.</string>
+    <string name="settings_about_body">LexiPulse is an offline-first translator and vocabulary trainer. Every result shows where it came from: the bundled offline dictionary, a bundled context pack with examples, or ML Kit on-device translation when the language pack is available.</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_license">Open source under the MIT License</string>
     <string name="settings_offline_title">Works offline</string>
@@ -179,4 +179,41 @@
     <string name="quiz_tts_hint">Audio plays automatically. Use Replay or Slow if you need another listen.</string>
     <string name="quiz_requeue_note">Missed words return at the end of this session and stay prioritized until you get them right twice in a row.</string>
     <string name="quiz_loading">Preparing your quiz…</string>
+
+    <!-- LexiPulse v0.2.0: rich result card, sources & practice -->
+    <string name="pos_noun">Noun</string>
+    <string name="pos_verb">Verb</string>
+    <string name="pos_adjective">Adjective</string>
+    <string name="pos_adverb">Adverb</string>
+    <string name="pos_phrase">Phrase</string>
+    <string name="pos_pronoun">Pronoun</string>
+    <string name="pos_preposition">Preposition</string>
+    <string name="pos_conjunction">Conjunction</string>
+    <string name="pos_interjection">Interjection</string>
+    <string name="pos_other">Word</string>
+    <string name="result_article_label">Article</string>
+    <string name="result_plural_label">Plural</string>
+    <string name="result_no_plural">no plural</string>
+    <string name="result_also_means">Also means</string>
+    <string name="result_synonyms">Synonyms</string>
+    <string name="result_nuance">Nuance</string>
+    <string name="result_context_title">Context &amp; examples</string>
+    <string name="result_no_examples">No examples for this word yet.</string>
+    <string name="result_action_copy">Copy</string>
+    <string name="result_action_copied">Copied</string>
+    <string name="result_action_share">Share</string>
+    <string name="result_action_save">Save</string>
+    <string name="result_action_saved">Saved</string>
+    <string name="practice_from_history">Practice from History</string>
+    <string name="practice_from_history_hint">Jump straight into a 3-step review of this word.</string>
+    <string name="provider_context_pack">Context Pack</string>
+    <string name="provider_offline_desc">Bundled offline dictionary · works without internet</string>
+    <string name="provider_context_pack_desc">Bundled context pack · examples and nuance included</string>
+    <string name="provider_mlkit_desc">On-device ML Kit · translation only, no rich context</string>
+    <string name="swap_languages_cd">Swap German and English</string>
+    <string name="settings_sources_title">Translation sources</string>
+    <string name="settings_sources_offline_desc">Common words and phrases with grammar hints and examples.</string>
+    <string name="settings_sources_context_desc">Extra topical words with example sentences and nuance notes.</string>
+    <string name="settings_sources_mlkit_desc">Any other word, translated on-device (language pack downloads once).</string>
+    <string name="settings_sources_remote_off">Remote context provider: not configured. LexiPulse falls back to on-device sources and never sends your words anywhere.</string>
 </resources>

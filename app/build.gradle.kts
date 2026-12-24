@@ -13,8 +13,8 @@ android {
         applicationId = "com.benkhelifafarouk.vocabsnap"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0-mvp"
+        versionCode = 2
+        versionName = "0.2.0"
 
         // Sideloaded phone builds: keep the ML Kit native library for phone ABIs only,
         // which cuts the APK size roughly in half compared with bundling x86/x86_64.

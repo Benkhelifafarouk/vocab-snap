@@ -1,0 +1,364 @@
+# LexiPulse context pack — German study & work vocabulary
+# Format: one "key: value" per line; an "entry:" line starts a new entry.
+pack: de-study
+language: de
+target: ar
+
+entry: Aufzug
+translation: مصعد
+pos: noun
+article: der
+plural: die Aufzüge
+example: Der Aufzug ist kaputt. | المصعد معطل.
+example: Wir nehmen den Aufzug in den fünften Stock. | نأخذ المصعد إلى الطابق الخامس.
+synonym: Lift
+alt: مصعد كهربائي
+nuance: Aufzug is the usual word in northern Germany; Lift is also widely understood.
+
+entry: Bewerbung
+translation: طلب توظيف
+pos: noun
+article: die
+plural: die Bewerbungen
+example: Ich habe meine Bewerbung abgeschickt. | أرسلت طلب التوظيف.
+alt: طلب عمل
+nuance: Bewerbung = job application; sich bewerben = to apply.
+
+entry: Besprechung
+translation: اجتماع
+pos: noun
+article: die
+plural: die Besprechungen
+example: Die Besprechung beginnt um zehn. | الاجتماع يبدأ في العاشرة.
+synonym: Meeting
+alt: اجتماع عمل
+
+entry: Kollege
+translation: زميل
+pos: noun
+article: der
+plural: die Kollegen
+example: Mein Kollege hilft mir immer. | زميلي يساعدني دائمًا.
+alt: زميل عمل
+nuance: The female form is die Kollegin.
+
+entry: Erfahrung
+translation: خبرة
+pos: noun
+article: die
+plural: die Erfahrungen
+example: Sie hat viel Erfahrung im Unterrichten. | لديها خبرة كبيرة في التدريس.
+alt: تجربة
+
+entry: Zukunft
+translation: مستقبل
+pos: noun
+article: die
+plural: -
+example: In der Zukunft möchte ich Arzt werden. | في المستقبل أريد أن أصبح طبيبًا.
+nuance: Usually no plural.
+
+entry: Vergangenheit
+translation: ماضٍ
+pos: noun
+article: die
+plural: die Vergangenheiten
+example: Er spricht oft über die Vergangenheit. | هو يتحدث غالبًا عن الماضي.
+nuance: Usually singular when talking about time.
+
+entry: Passwort
+translation: كلمة المرور
+pos: noun
+article: das
+plural: die Passwörter
+example: Ich habe mein Passwort vergessen. | نسيت كلمة المرور.
+alt: كلمة السر
+
+entry: Grenze
+translation: حدود
+pos: noun
+article: die
+plural: die Grenzen
+example: Wir fahren über die Grenze. | نعبر الحدود.
+alt: حدّ
+
+entry: Gepäck
+translation: أمتعة
+pos: noun
+article: das
+plural: -
+example: Mein Gepäck ist nicht angekommen. | لم تصل أمتعتي.
+nuance: No plural; Gepäckstück = a piece of luggage.
+
+entry: Geduld
+translation: صبر
+pos: noun
+article: die
+plural: -
+example: Lernen braucht Geduld. | التعلّم يحتاج صبرًا.
+nuance: No plural.
+
+entry: Erfolg
+translation: نجاح
+pos: noun
+article: der
+plural: die Erfolge
+example: Der Erfolg kommt nicht über Nacht. | النجاح لا يأتي بين ليلة وضحاها.
+alt: إنجاز
+
+entry: Freiheit
+translation: حرية
+pos: noun
+article: die
+plural: die Freiheiten
+example: Freiheit ist ein hohes Gut. | الحرية قيمة عظيمة.
+
+entry: Freundschaft
+translation: صداقة
+pos: noun
+article: die
+plural: die Freundschaften
+example: Unsere Freundschaft ist alt. | صداقتنا قديمة.
+
+entry: Vertrauen
+translation: ثقة
+pos: noun
+article: das
+plural: -
+example: Vertrauen muss man verdienen. | الثقة يجب أن تُكتسب.
+nuance: No plural; the verb is vertrauen = to trust.
+
+entry: Hoffnung
+translation: أمل
+pos: noun
+article: die
+plural: die Hoffnungen
+example: Ich habe die Hoffnung nicht verloren. | لم أفقد الأمل.
+
+entry: Angst
+translation: خوف
+pos: noun
+article: die
+plural: die Ängste
+example: Er hat Angst vor Hunden. | هو يخاف من الكلاب.
+nuance: Angst haben vor + dative = to be afraid of.
+
+entry: Zweifel
+translation: شك
+pos: noun
+article: der
+plural: die Zweifel
+example: Kein Zweifel, das stimmt. | لا شك أن هذا صحيح.
+
+entry: Neugier
+translation: فضول
+pos: noun
+article: die
+plural: -
+example: Neugier hilft beim Lernen. | الفضول يساعد على التعلّم.
+nuance: No plural; the adjective is neugierig.
+
+entry: Traum
+translation: حلم
+pos: noun
+article: der
+plural: die Träume
+example: Mein Traum ist eine Weltreise. | حلمي هو السفر حول العالم.
+
+entry: Erinnerung
+translation: ذكرى
+pos: noun
+article: die
+plural: die Erinnerungen
+example: Diese Erinnerung bleibt für immer. | هذه الذكرى تبقى إلى الأبد.
+alt: ذكريات
+
+entry: Gebäude
+translation: مبنى
+pos: noun
+article: das
+plural: die Gebäude
+example: Das Gebäude ist sehr alt. | المبنى قديم جدًا.
+alt: عمارة
+
+entry: Vortrag
+translation: محاضرة
+pos: noun
+article: der
+plural: die Vorträge
+example: Der Vortrag war interessant. | كانت المحاضرة شيقة.
+alt: عرض تقديمي
+nuance: Vortrag = talk or presentation; einen Vortrag halten = to give a talk.
+
+entry: Prüfung
+translation: امتحان
+pos: noun
+article: die
+plural: die Prüfungen
+example: Die Prüfung ist am Freitag. | الامتحان يوم الجمعة.
+alt: اختبار
+
+entry: Note
+translation: درجة
+pos: noun
+article: die
+plural: die Noten
+example: Ich habe eine gute Note bekommen. | حصلت على درجة جيدة.
+alt: علامة
+nuance: Note = school grade or musical note.
+
+entry: Zeugnis
+translation: شهادة
+pos: noun
+article: das
+plural: die Zeugnisse
+example: Ich bekomme mein Zeugnis morgen. | أستلم شهادتي غدًا.
+alt: شهادة دراسية
+
+entry: Übung
+translation: تمرين
+pos: noun
+article: die
+plural: die Übungen
+example: Diese Übung ist leicht. | هذا التمرين سهل.
+alt: تدريب
+nuance: Übung macht den Meister = practice makes perfect.
+
+entry: Fehler
+translation: خطأ
+pos: noun
+article: der
+plural: die Fehler
+example: Jeder macht mal einen Fehler. | الجميع يخطئ أحيانًا.
+alt: غلط
+
+entry: Lösung
+translation: حل
+pos: noun
+article: die
+plural: die Lösungen
+example: Ich habe die Lösung gefunden. | وجدت الحل.
+
+entry: Beispiel
+translation: مثال
+pos: noun
+article: das
+plural: die Beispiele
+example: Gib mir ein Beispiel. | أعطني مثالًا.
+nuance: zum Beispiel (z. B.) = for example.
+
+entry: Bedeutung
+translation: معنى
+pos: noun
+article: die
+plural: die Bedeutungen
+example: Was ist die Bedeutung dieses Wortes? | ما معنى هذه الكلمة؟
+
+entry: Aussprache
+translation: نطق
+pos: noun
+article: die
+plural: die Aussprachen
+example: Deine Aussprache ist sehr gut. | نطقك جيد جدًا.
+nuance: Usually singular; from aussprechen = to pronounce.
+
+entry: Wiederholung
+translation: تكرار
+pos: noun
+article: die
+plural: die Wiederholungen
+example: Wiederholung ist der Schlüssel zum Lernen. | التكرار مفتاح التعلّم.
+
+entry: Gespräch
+translation: محادثة
+pos: noun
+article: das
+plural: die Gespräche
+example: Wir hatten ein gutes Gespräch. | أجرينا محادثة جيدة.
+alt: حديث
+
+entry: Meinung
+translation: رأي
+pos: noun
+article: die
+plural: die Meinungen
+example: Meiner Meinung nach ist das richtig. | في رأيي هذا صحيح.
+nuance: meiner Meinung nach = in my opinion.
+
+entry: Vorschlag
+translation: اقتراح
+pos: noun
+article: der
+plural: die Vorschläge
+example: Das ist ein guter Vorschlag. | هذا اقتراح جيد.
+
+entry: Entscheidung
+translation: قرار
+pos: noun
+article: die
+plural: die Entscheidungen
+example: Das war eine schwere Entscheidung. | كان قرارًا صعبًا.
+
+entry: Möglichkeit
+translation: إمكانية
+pos: noun
+article: die
+plural: die Möglichkeiten
+example: Es gibt viele Möglichkeiten. | هناك إمكانيات كثيرة.
+alt: فرصة
+
+entry: Wahrheit
+translation: حقيقة
+pos: noun
+article: die
+plural: die Wahrheiten
+example: Sag mir die Wahrheit. | قل لي الحقيقة.
+alt: صدق
+
+entry: Lüge
+translation: كذبة
+pos: noun
+article: die
+plural: die Lügen
+example: Das war eine Lüge. | كانت تلك كذبة.
+
+entry: Glück
+translation: حظ
+pos: noun
+article: das
+plural: -
+example: Ich hatte viel Glück. | كان حظي كبيرًا.
+alt: سعادة
+nuance: Glück = luck or happiness; viel Glück! = good luck!
+
+entry: Frieden
+translation: سلام
+pos: noun
+article: der
+plural: -
+example: Wir wünschen uns Frieden. | نتمنى السلام.
+nuance: No plural.
+
+entry: Ruhe
+translation: هدوء
+pos: noun
+article: die
+plural: -
+example: Ich brauche Ruhe. | أحتاج إلى الهدوء.
+nuance: No plural; the adjective is ruhig = quiet.
+
+entry: Kraft
+translation: قوة
+pos: noun
+article: die
+plural: die Kräfte
+example: Ich habe keine Kraft mehr. | لم تعد لديّ قوة.
+
+entry: Aufgabe
+translation: مهمة
+pos: noun
+article: die
+plural: die Aufgaben
+example: Die Aufgabe ist schwer. | المهمة صعبة.
+alt: واجب
+nuance: Aufgabe = task, exercise or homework.

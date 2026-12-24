@@ -4,6 +4,7 @@ import com.benkhelifafarouk.vocabsnap.domain.MasteryPolicy
 import com.benkhelifafarouk.vocabsnap.domain.QuizFilter
 import com.benkhelifafarouk.vocabsnap.domain.QuizQueueBuilder
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class QuizQueueBuilderTest {
@@ -73,6 +74,13 @@ class QuizQueueBuilderTest {
     fun wrongOnly_containsStrugglingWordsWithMostErrorsFirst() {
         val ids = QuizQueueBuilder.build(allWords, QuizFilter.WRONG).map { it.id }
         assertEquals(listOf(5L, 4L), ids)
+    }
+
+    @Test
+    fun buildSingle_returnsOnlyTheRequestedWordForPracticeFromHistory() {
+        assertEquals(listOf(4L), QuizQueueBuilder.buildSingle(allWords, 4L).map { it.id })
+        assertEquals(listOf(6L), QuizQueueBuilder.buildSingle(allWords, 6L).map { it.id })
+        assertTrue(QuizQueueBuilder.buildSingle(allWords, 999L).isEmpty())
     }
 
     @Test

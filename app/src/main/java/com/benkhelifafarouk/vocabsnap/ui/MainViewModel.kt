@@ -10,6 +10,9 @@ import com.benkhelifafarouk.vocabsnap.data.SettingsRepository
 import com.benkhelifafarouk.vocabsnap.data.UserSettings
 import com.benkhelifafarouk.vocabsnap.data.VocabRepository
 import com.benkhelifafarouk.vocabsnap.data.local.VocabWordEntity
+import com.benkhelifafarouk.vocabsnap.data.translation.ExampleSentence
+import com.benkhelifafarouk.vocabsnap.data.translation.NounInfo
+import com.benkhelifafarouk.vocabsnap.data.translation.PartOfSpeech
 import com.benkhelifafarouk.vocabsnap.data.translation.TranslationFailureReason
 import com.benkhelifafarouk.vocabsnap.data.translation.TranslationProvider
 import com.benkhelifafarouk.vocabsnap.data.translation.TranslationRepository
@@ -40,6 +43,12 @@ data class TranslateResultUi(
     val translationArabic: String,
     val sourceLanguage: String,
     val provider: TranslationProvider,
+    val partOfSpeech: PartOfSpeech,
+    val noun: NounInfo?,
+    val examples: List<ExampleSentence>,
+    val synonyms: List<String>,
+    val alternatives: List<String>,
+    val nuance: String?,
     val isNew: Boolean,
     val searchCount: Int,
     val savedWordId: Long,
@@ -135,6 +144,14 @@ class MainViewModel(
         }
     }
 
+    /** Quick German ↔ English toggle between the source chip and the Arabic target. */
+    fun swapSourceLanguage() {
+        val current = _translateState.value
+        if (current.isLoading) return
+        val next = if (current.sourceLanguage == Languages.GERMAN) Languages.ENGLISH else Languages.GERMAN
+        _translateState.update { it.copy(sourceLanguage = next, result = null, error = null) }
+    }
+
     fun translate() {
         val current = _translateState.value
         if (current.isLoading) return
@@ -172,6 +189,7 @@ class MainViewModel(
                             translationArabic = translation.translatedText,
                             now = System.currentTimeMillis(),
                         )
+                        val entry = translation.entry
                         val result = TranslateResultUi(
                             eventId = ++eventCounter,
                             word = saved.word.word,
@@ -179,6 +197,12 @@ class MainViewModel(
                             translationArabic = saved.word.translationArabic,
                             sourceLanguage = sourceLanguage,
                             provider = translation.provider,
+                            partOfSpeech = entry.partOfSpeech,
+                            noun = entry.noun,
+                            examples = entry.examples,
+                            synonyms = entry.synonyms,
+                            alternatives = entry.alternatives,
+                            nuance = entry.nuance,
                             isNew = saved.isNew,
                             searchCount = saved.word.searchCount,
                             savedWordId = saved.word.id,

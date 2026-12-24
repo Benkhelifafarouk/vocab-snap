@@ -72,9 +72,11 @@ object Routes {
     const val HISTORY = "history"
     const val SETTINGS = "settings"
     const val ARG_FILTER = "filter"
-    const val QUIZ = "quiz/{$ARG_FILTER}"
+    const val ARG_WORD_ID = "wordId"
+    const val QUIZ = "quiz/{$ARG_FILTER}?$ARG_WORD_ID={$ARG_WORD_ID}"
 
-    fun quiz(filter: QuizFilter): String = "quiz/${filter.route}"
+    fun quiz(filter: QuizFilter, wordId: Long? = null): String =
+        "quiz/${filter.route}" + (wordId?.let { "?$ARG_WORD_ID=$it" } ?: "")
 }
 
 /**
@@ -195,7 +197,13 @@ fun VocabSnapRoot(
                         tts = tts,
                         onQueryChange = viewModel::onQueryChange,
                         onSourceLanguageChange = viewModel::onSourceLanguageChange,
+                        onSwapLanguages = viewModel::swapSourceLanguage,
                         onTranslate = viewModel::translate,
+                        onToggleStar = viewModel::toggleStar,
+                        onPracticeWord = { wordId ->
+                            viewModel.onQuizStarted()
+                            navController.navigate(Routes.quiz(QuizFilter.SMART, wordId))
+                        },
                         onStartQuiz = {
                             viewModel.onQuizStarted()
                             navController.navigate(Routes.quiz(QuizFilter.SMART))
@@ -232,14 +240,20 @@ fun VocabSnapRoot(
                             type = NavType.StringType
                             defaultValue = QuizFilter.SMART.route
                         },
+                        navArgument(Routes.ARG_WORD_ID) {
+                            type = NavType.LongType
+                            defaultValue = -1L
+                        },
                     ),
                 ) { entry ->
                     val filter = QuizFilter.fromRoute(entry.arguments?.getString(Routes.ARG_FILTER))
+                    val wordId = entry.arguments?.getLong(Routes.ARG_WORD_ID)?.takeIf { it > 0L }
                     val quizViewModel: QuizViewModel = viewModel(
                         factory = QuizViewModel.factory(
                             vocabRepository = app.container.vocabRepository,
                             settingsRepository = app.container.settingsRepository,
                             filter = filter,
+                            wordId = wordId,
                         ),
                     )
                     QuizScreen(

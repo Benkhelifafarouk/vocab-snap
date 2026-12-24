@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Themed-icon (monochrome) layer. Only alpha matters: the system tints every opaque
+  pixel with a single colour, so the mark is drawn as outlines instead of a filled
+  bubble — otherwise the arrows inside the bubble would vanish.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Bubble outline with tail -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M36,36 H54 A9,9 0 0 1 63,45 V53 A9,9 0 0 1 54,62 H44 L35,71 V62 H36 A9,9 0 0 1 27,53 V45 A9,9 0 0 1 36,36 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineJoin="round" />
+
+    <!-- Bidirectional cue -->
+    <path
+        android:pathData="M34,45 H56 M52.5,41.5 L56,45 L52.5,48.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M56,53 H34 M37.5,49.5 L34,53 L37.5,56.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Sound-wave accent -->
+    <path
+        android:pathData="M69,46 V52 M74.5,40.5 V57.5 M80,46 V52"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+</vector>

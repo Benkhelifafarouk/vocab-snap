@@ -204,6 +204,47 @@ fun SettingsScreen(
 
         AppCard(modifier = Modifier.fillMaxWidth()) {
             Column {
+                SectionHeader(
+                    icon = VocabIcons.Language,
+                    title = stringResource(R.string.settings_sources_title),
+                    accent = Sky,
+                )
+                Spacer(Modifier.height(12.dp))
+                SourceRow(
+                    icon = Icons.Rounded.CheckCircle,
+                    accent = Mint,
+                    title = stringResource(R.string.provider_offline),
+                    desc = stringResource(R.string.settings_sources_offline_desc),
+                )
+                Spacer(Modifier.height(10.dp))
+                SourceRow(
+                    icon = Icons.Rounded.Info,
+                    accent = Sky,
+                    title = stringResource(R.string.provider_context_pack),
+                    desc = stringResource(R.string.settings_sources_context_desc),
+                )
+                Spacer(Modifier.height(10.dp))
+                SourceRow(
+                    icon = Icons.Rounded.PlayArrow,
+                    accent = Lavender,
+                    title = stringResource(R.string.provider_mlkit),
+                    desc = stringResource(R.string.settings_sources_mlkit_desc),
+                )
+                Spacer(Modifier.height(12.dp))
+                HorizontalDivider(color = OutlineVariant)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = stringResource(R.string.settings_sources_remote_off),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextSecondary,
+                )
+            }
+        }
+
+        Spacer(Modifier.height(14.dp))
+
+        AppCard(modifier = Modifier.fillMaxWidth()) {
+            Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     BrandMark(size = 42.dp)
                     Spacer(Modifier.width(12.dp))
@@ -268,6 +309,45 @@ fun SettingsScreen(
             }
         }
         Spacer(Modifier.height(28.dp))
+    }
+}
+
+@Composable
+private fun SourceRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    accent: Color,
+    title: String,
+    desc: String,
+) {
+    Row(verticalAlignment = Alignment.Top) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(RoundedCornerShape(11.dp))
+                .background(accent.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = accent,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = TextPrimary,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = desc,
+                style = MaterialTheme.typography.bodySmall,
+                color = TextSecondary,
+            )
+        }
     }
 }
 
